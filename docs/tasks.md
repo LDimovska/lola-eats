@@ -21,6 +21,7 @@ _Last updated: 2026-12-22. Phases follow [implementation-plan.md](implementation
 
 **1a. Correct numbers**
 
+- [ ] **Settle the open points in [nutrition-rules.md](nutrition-rules.md)** (owner): two on calcium and phosphorus, plus two that need research.
 - [ ] **Eggshell from total phosphorus.** `getEffectiveRecipeLines` counts meat/organ phosphorus only; change it to count every ingredient, like the summary and warnings already do. Rename the "auto from meat P" labels.
 - [ ] **Puppy Ca:P target and warning.** Decided: aim for 1.4:1 (the app uses 2:1 today); warn above 1.6:1 under 14 weeks and above 1.8:1 from 14 weeks. Example to test: 8-month puppy, 100 g chicken thigh + auto eggshell.
 - [ ] **Adult Ca:P target and warning.** Decided: aim for 1.1:1 (the app uses 1.2:1 today). The range is 1–1.2:1; gentle note from 1.2:1 to 2:1, warning above 2:1.

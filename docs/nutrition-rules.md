@@ -89,7 +89,14 @@ The "until about 6 months" limit applies to breeds **over** 15 kg as adults: the
 - Puppies need higher levels of iron, zinc, copper, sodium, B-complex and vitamin E (at least 50 IU/kg dry matter) for immune and cognitive development.
 - The vitamin E figure matches FEDIAF's growth minimum (5 IU per 100 g dry matter, p. 15).
 
-## Open points (need research first)
+## Open points
 
-1. **Cooking water.** Which loss should the app use when the water is poured away, within the 40–65% range?
-2. **Source of the owner's figures.** They come from the "Cooking recipes" spreadsheet, whose References tab lists an AAFCO document. NRC 2006 and AAFCO have not been checked directly yet.
+For the owner to decide:
+
+1. **Basis for calcium and phosphorus.** They are minerals (checked per 1000 kcal), but the figures above are % of dry matter. Proposed: check these two as % of dry matter, and all other minerals per 1000 kcal.
+2. **Calcium under 14 weeks.** Aiming for 1.4:1 with at least 0.9% phosphorus gives about 1.26% calcium, just above the 1.0–1.2% range. Proposed: allow up to FEDIAF's 1.6% at that age.
+
+Need research first:
+
+3. **Cooking water.** Which loss should the app use when the water is poured away, within the 40–65% range?
+4. **Source of the owner's figures.** They come from the "Cooking recipes" spreadsheet, whose References tab lists an AAFCO document. NRC 2006 and AAFCO have not been checked directly yet.
