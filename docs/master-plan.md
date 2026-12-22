@@ -31,10 +31,17 @@ Current nutrition knowledge covers mini poodles only (see `poodle-nutrition/` an
 2. **Recipe builder:** build a recipe from a list of ingredients and see its nutrition.
 3. **Per-dog recipes:** each dog has its own saved recipes.
 4. **Balance suggestions:** the app says what is missing or too high for that dog and breed, and how to fix it.
-5. **Regional standard:** the nutrient standard follows the user's location (AAFCO in the US, FEDIAF in the EU; other regions to research).
-6. **Regional ingredients:** ingredient suggestions and data fit what can be bought in the user's region.
+5. **Live guidelines:** the guidelines sit next to the recipe and are marked off as it meets them.
+6. **Cost per recipe:** from prices the owner enters per ingredient.
 7. **Sync:** data stored in Supabase and available on every device.
-8. **Accounts:** a single user at first; login for other users later.
+8. **Accounts:** the owner and partner at first; login for other users later.
+9. **Regional standard** _(later)_: Europe only for now (FEDIAF). AAFCO and others could follow, on top of NRC 2006.
+10. **Regional ingredients** _(later, approach open)_: ingredients that can be bought where the user lives. This can differ by country, not only by region.
+11. **Guidelines from new research** _(later)_: an agent proposes updates from new papers; the owner approves them.
+
+## First version (Phase 1)
+
+A nutrition calculator for mini poodles, useful on its own without an account. It calculates the recipe's nutrition, vitamins and minerals, protein/fat/carbohydrate percentages, Ca:P and cost, and marks off the guidelines live on the same screen. The guidelines are hard-coded from [nutrition-rules.md](nutrition-rules.md).
 
 ## Principles
 
@@ -50,7 +57,15 @@ The owner's full list is in [nutrition-rules.md](nutrition-rules.md). In short:
 
 - **Ca:P uses total phosphorus**, from every ingredient.
 - Eggshell powder is the calcium source and is calculated automatically. Today it uses meat phosphorus only; it will change to total phosphorus (Phase 1).
-- Ca:P target: 2:1 under 12 months, 1.2:1 for adults (current app values).
+- Ca:P: 1–1.2:1 for adults; up to 2:1 for puppies (AAFCO). FEDIAF is stricter for mini poodle puppies: up to 1.6:1 before 14 weeks, then up to 1.8:1. The app aims for 1.2:1 and 2:1 today; new targets are proposed in the nutrition rules.
+- NRC 2006 is the main reference; FEDIAF is the regional standard the app applies.
+
+### Raw, cooked and dry matter
+
+- Ingredients are weighed and entered **before cooking**.
+- **Dry matter** (the food with its water removed) is proposed for the protein, fat, carbohydrate and fibre checks, so wet and dry foods can be compared fairly. Totals, calories and Ca:P don't use it.
+- Water lost in cooking doesn't change Ca:P. Phosphorus poured away with the cooking water does, so the app must account for it.
+- Every percentage in the app says which basis it uses. Full table in [nutrition-rules.md](nutrition-rules.md).
 
 ## Current state (2026-12-21)
 
@@ -73,7 +88,7 @@ The owner's full list is in [nutrition-rules.md](nutrition-rules.md). In short:
 
 ## Region and language
 
-- Home region: Macedonia, treated as EU/Europe, so FEDIAF is the standard for the first version.
+- Home region: Macedonia, treated as EU/Europe, so FEDIAF is the standard. The app is Europe-only for now.
 - App language: English.
 
 ## Out of scope for now
@@ -81,11 +96,11 @@ The owner's full list is in [nutrition-rules.md](nutrition-rules.md). In short:
 - Cook mode improvements (not used today; may return later).
 - Breeds other than mini poodle.
 - Public sign-up.
+- Standards for other regions.
 - Paid services.
 
 ## Open questions
 
-- Confirm the measuring basis. Proposed: % of dry matter for protein, fat, carbs and fibre; amounts per 1000 kcal for minerals and vitamins.
-- Which nutrients beyond the current ones go in first? The spreadsheet adds fibre; the reference recipes in `poodle-nutrition/` also track zinc, copper, iron, vitamins D and E, omega-3, and amino acids.
-- Should cost per recipe (the spreadsheet's Prices sheet) be part of the app?
+- Confirm the measuring basis for the checks. Proposed: % of dry matter for protein, fat, carbs and fibre; amounts per 1000 kcal for minerals and vitamins.
+- Which vitamins and minerals go in first, in Phase 1? The spreadsheet adds fibre; the reference recipes in `poodle-nutrition/` also track zinc, copper, iron, vitamins D and E, omega-3, and amino acids.
 - Will you and your partner share the same dogs and recipes under one account, or two accounts sharing a household?

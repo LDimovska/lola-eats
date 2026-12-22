@@ -1,6 +1,6 @@
 # Lola Eats: Design Guidelines
 
-_Last updated: 2026-12-21. These may change; the owner has said the look is not final._
+_Last updated: 2026-12-22. These may change; the owner has said the look is not final._
 
 ## Feel
 
@@ -25,6 +25,9 @@ _Last updated: 2026-12-21. These may change; the owner has said the look is not 
 ## Layout and content
 
 - Lead with the answer: "Balanced for Lola" or "2 things to adjust", then the detail.
+- **Recipe and guidelines share one screen.** Side by side on a wide screen. On a phone, a short progress summary ("7 of 10 met") stays visible while editing and opens the full list.
+- Each guideline shows its state (met, not yet met, too high, no data), the current value and the target. "Not yet met" looks neutral while a recipe is being built, not like an error.
+- Every percentage says what it is a percentage of: dry matter, calories or total weight. A short explanation of dry matter is one tap away.
 - Numbers rounded for reading (kcal to whole numbers, grams to 0.1 g for supplements, whole grams otherwise).
 - Units always shown (g, mg, kcal).
 - Ingredient names in plain words.

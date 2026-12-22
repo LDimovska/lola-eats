@@ -25,7 +25,9 @@ _Last updated: 2026-12-22. Read this before any work on Lola Eats._
 ## Long-term focus
 
 - The goal is an app any owner can use to cook a balanced, real-food diet from **ingredients available in their region**.
+- **First version (Phase 1):** a nutrition calculator for mini poodles, with live guidelines beside the recipe. It should be useful on its own, without an account.
 - Today the knowledge covers mini poodles; build so other breeds and regions can be added without a rewrite.
+- NRC 2006 is the main nutrition reference; AAFCO and FEDIAF add regional standards on top. The app is Europe-only (FEDIAF) for now.
 - The home region is Macedonia, treated as EU/Europe. The app language is English.
 - Stay free to run (GitHub Pages, Supabase free tier) unless the owner says otherwise.
 - Supabase is the backend. Target a PWA that works well on a phone.

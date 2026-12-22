@@ -19,39 +19,61 @@ Goal: a safe base to build on.
 
 **Done when:** tests run in CI on every push, docs are committed on `dev`.
 
-## Phase 1: Calculation fixes
+## Phase 1: Nutrition calculator for mini poodles
 
-Goal: the numbers the app shows today are right and consistent.
+Goal: a complete, useful calculator on its own. The owner builds a recipe and sees, on the same screen, its nutrition next to the guidelines, with each guideline marked off as the recipe meets it. No account and no backend.
 
-- The eggshell calculation counts total phosphorus, matching the Ca:P ratio in the summary and the warnings.
-- Puppy recipes balanced to 2:1 no longer trigger the "high calcium" warning (warning range follows the dog's life stage).
+**1a. Correct numbers**
+
+- The eggshell calculation counts total phosphorus, like the rest of the app.
+- Ca:P targets and warnings follow the dog's life stage.
 - Ingredient data review: flag entries whose calories don't match their macros (e.g. beef muscle). **The owner decides every value change.**
+- Raw and cooked weights are clear for every ingredient. Five entries hold cooked values today (rice, sweet potato, peas, pumpkin, boiled egg).
 
-**Done when:** each fix has a test, and the owner has approved any data change.
+**1b. More nutrients**
 
-## Phase 2: Dog profiles and per-dog recipes (local)
+- Add water content, fibre, vitamins and minerals per ingredient, each with a source and approved by the owner. The app has none of these today, so this is the largest part of the phase.
+- Show the share of protein, fat and carbohydrate, Ca:P, fibre, vitamins and minerals.
+- Label every percentage as dry matter, calories or total weight (see [nutrition-rules.md](nutrition-rules.md)).
+- Correct phosphorus when the cooking water is poured away.
 
-Goal: several dogs, each with their own recipes, kept between visits.
+**1c. Live guideline checklist**
 
-- Data model: user → dogs → recipes → recipe lines. Designed to map 1:1 onto Supabase tables in Phase 3.
-- Add / edit / delete / switch dogs.
-- Recipes belong to a dog.
-- Use or remove the sex and neuter-status fields.
-- Stored in the browser for now.
+- Guidelines shown beside the recipe and updated as ingredients change: met, not yet met, too high, or no data.
+- Guidelines are hard-coded from [nutrition-rules.md](nutrition-rules.md), for puppies and adults.
+- An ingredient with missing data shows as "no data", never as zero.
+- Disclaimer always visible.
 
-**Done when:** profiles and recipes survive a reload, with tests for the data layer.
+**1d. Cost per recipe**
 
-## Phase 3: Supabase backend and sync
+- The owner enters a price per ingredient; the app shows the cost of the recipe.
+- Prices are kept in the browser until Phase 2.
+
+**Done when:** a recipe can be built and checked against every guideline on one screen, its cost is shown, each calculation has a test, and the owner has approved all data.
+
+## Phase 2: Supabase backend and sync
 
 Goal: data synced across devices.
 
 - Create Supabase projects (dev and production, or a local dev stack; see open questions).
-- Tables for dogs, recipes, recipe lines, ingredients; row-level security so a user only sees their own data.
+- Tables for ingredients, prices, recipes and recipe lines; row-level security so a user only sees their own data. Designed so dogs can be added in Phase 3.
 - Sign-in for the owner and partner (needed for row-level security even with only two users).
 - Move ingredients from the hard-coded file into the database.
-- One-time import of existing browser data.
+- One-time import of recipes and prices saved in the browser.
 
 **Done when:** changes on one device appear on another, and row-level security is tested.
+
+## Phase 3: Dog profiles and per-dog recipes
+
+Goal: several dogs, each with their own recipes, stored in the database.
+
+- Data model: user → dogs → recipes → recipe lines.
+- Add / edit / delete / switch dogs.
+- Recipes belong to a dog; recipes saved in Phase 2 are assigned to one.
+- Guidelines follow the selected dog's life stage.
+- Use or remove the sex and neuter-status fields.
+
+**Done when:** profiles and recipes are synced across devices, with tests for the data layer.
 
 ## Phase 4: PWA
 
@@ -63,32 +85,34 @@ Goal: installable on a phone, feels like an app.
 
 **Done when:** the app installs on iOS and Android home screens.
 
-## Phase 5: Richer nutrition and suggestions
+## Phase 5: Suggestions
 
-Goal: the app tells the owner what is missing and how to fix it.
+Goal: the app tells the owner how to fix what the checklist shows is missing.
 
-- Add nutrients beyond the current set, starting with those the owner chooses (fibre is already in the spreadsheet).
-- Nutrient targets per life stage, from one standard (FEDIAF to start: the home region is Macedonia, treated as EU).
 - Suggestions: "add X g of Y to reach Z", using ingredients from the owner's list.
 - Clear disclaimer on every suggestion.
 
 **Done when:** a recipe that misses a target gets a concrete, tested suggestion.
 
-## Phase 6: Regions and standards
+## Phase 6: Other breeds and public release
 
-Goal: standard and ingredients follow the user's location.
-
-- Region setting (or detection) per user.
-- Standard selection by region: AAFCO (US), FEDIAF (EU); others after research.
-- Ingredient data and availability per region.
-
-## Phase 7: Other breeds and public release
-
-Goal: ready for other owners.
+Goal: ready for other owners, in Europe first.
 
 - Breed-specific data beyond mini poodles.
 - Public sign-up, privacy policy, terms, prominent disclaimer.
 - Translation if needed (the app is in English).
+
+## Later: Regions and standards
+
+Not scheduled. The app is Europe-only (FEDIAF) for now.
+
+- NRC 2006 stays the main reference; regional standards (AAFCO, FEDIAF, others) are applied on top.
+- Region setting per user.
+- Ingredient data and availability. The owner wants this, but the approach is open, because ingredients vary by country, not only by region.
+
+## Later: Guidelines updated from new research
+
+Not scheduled. An agent reads newly published papers and proposes guideline changes with their sources. The owner approves each one before it reaches the app.
 
 ---
 
@@ -108,4 +132,6 @@ Goal: ready for other owners.
 
 - **Staging address:** a `/dev/` folder on the same GitHub Pages site, or a separate free host (Cloudflare Pages, Netlify, Vercel). A folder shares browser storage with the live app, so saved data and the PWA could clash; a separate host avoids that.
 - **Sign-in method** for you and your partner: email magic link, Google, or password.
-- Should Phase 2 (local storage) be skipped and go straight to Supabase?
+- **Vitamins and minerals for Phase 1:** which ones first? Proposed: those named in the nutrition rules (iron, zinc, copper, sodium, B vitamins, vitamin E), plus vitamins A and D.
+- **Prices:** in denars or euros, and per kg or per package?
+- **Ingredient availability by country.** One possible start: tag each ingredient with the countries where an owner has confirmed they can buy it, beginning with Macedonia.
