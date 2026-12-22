@@ -4,14 +4,14 @@ _Last updated: 2026-12-22. Phases follow [implementation-plan.md](implementation
 
 ## Phase 0: Foundations
 
-- [ ] **Commit the planning docs** on `dev`.
-- [ ] **Add tests and a test runner.**
+- [x] **Commit the planning docs** on `dev`. _Approved and pushed 2026-12-22._
+- [ ] **Add tests and a test runner.** _Built 2026-12-22, waiting for the owner. Known bugs are marked `it.fails`; change them to `it` when fixed in Phase 1a._
   - [ ] Add Vitest and an `npm test` script.
   - [ ] Unit tests for `computeNutrition`, `getEffectiveRecipeLines`, `estimateDailyEnergyRequirement`, `evaluateGuidelines` (`src/nutrition-utils.ts`).
   - [ ] Run tests and lint in a GitHub Actions workflow on every push and pull request.
 - [ ] **Branch workflow.**
   - [ ] Confirm GitHub Pages deploys from `master` only (it does today).
-  - [ ] Bring `dev` up to date with `master` (it lacks the Pages deployment commit).
+  - [ ] Bring `dev` up to date with `master`. _Merged locally 2026-12-22, waiting for the owner._
   - [ ] Decide the staging address (see open questions in the implementation plan).
   - [ ] Add an approval step to the `github-pages` environment.
   - [ ] Optional: protect `master` so it only changes through an approved pull request.
