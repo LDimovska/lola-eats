@@ -1,6 +1,6 @@
 # Lola Eats: Nutrition Rules
 
-_Last updated: 2026-12-22. Rules set by the owner. The agent never changes a value here without asking. Text marked "proposed" is not decided yet._
+_Last updated: 2026-12-22. Rules set by the owner. The agent never changes a value here without asking._
 
 ## Reference standards
 
@@ -16,8 +16,8 @@ _Last updated: 2026-12-22. Rules set by the owner. The agent never changes a val
 | Ingredient weights typed into the calculator | Grams **before cooking** |
 | Recipe totals (g, mg, kcal) | The whole recipe, water included |
 | Ca:P | A ratio of two weights, so it is the same with or without water |
-| Protein, fat, carbohydrate and fibre checks | **% of dry matter** (the food with its water removed) _(proposed)_ |
-| Vitamin and mineral checks | **Per 1000 kcal** _(proposed)_ |
+| Protein, fat, carbohydrate and fibre checks | **% of dry matter** (the food with its water removed) |
+| Vitamin and mineral checks | **Per 1000 kcal** |
 | Share of calories from protein, fat and carbohydrate | % of calories |
 
 The app must label every percentage with its basis, because the same recipe gives very different numbers on each.
@@ -37,13 +37,14 @@ The app must label every percentage with its basis, because the same recipe give
 | Owner's figures | Growth | Adult |
 |---|---|---|
 | Calcium | about 1.0–1.2% | 0.5–0.6% |
-| Phosphorus | 0.8% | 0.5% |
+| Phosphorus | 0.8%; at least 0.9% under 14 weeks | 0.5% |
 | Ca:P range | 1:1 up to FEDIAF's limit for the age (next table) | 1–1.2:1 |
 | **Ca:P the app aims for** | **1.4:1** | **1.1:1** |
 
 - The puppy target is the middle of the owner's own figures (1.1% calcium ÷ 0.8% phosphorus).
 - The app warns when a puppy recipe goes above FEDIAF's limit: **1.6:1** under 14 weeks, **1.8:1** from 14 weeks. AAFCO allows up to 2:1 (as cited by the owner), but the app follows the stricter FEDIAF limit.
 - The adult target sits inside the range, so rounding doesn't push a recipe past 1.2:1.
+- Adult recipes between 1.2:1 and 2:1 get a gentle note. The app warns only above **2:1**, FEDIAF's adult maximum.
 
 For comparison, FEDIAF's figures for dogs with an adult weight **up to 15 kg**, which includes mini poodles (% of dry matter, pp. 15 and 21):
 
@@ -57,15 +58,15 @@ The "until about 6 months" limit applies to breeds **over** 15 kg as adults: the
 
 ## Protein
 
-- **Minimum** 23% for puppies, 18% for adults. No upper limit has been set.
+- **Minimum** 25% for puppies under 14 weeks (FEDIAF), 23% for puppies from 14 weeks, 18% for adults. No upper limit has been set.
 - FEDIAF minimum: 25% under 14 weeks, 20% from 14 weeks, 18–21% for adults (the higher figure is for less active dogs).
 - Mainly needed to maintain muscle mass and organ health.
 - Extra protein is unnecessary and can strain the kidneys of dogs with existing health issues.
 
 ## Fat
 
-- **Minimum 8%, maximum 20%.**
-- Growth: 8.5% is ideal. FEDIAF treats 8.5% as the growth **minimum**; its adult minimum is 5.5%. It sets no maximum.
+- **Minimum 8.5% for puppies, 8% for adults. Maximum 20%.**
+- 8.5% is also FEDIAF's growth minimum. Its adult minimum is 5.5%, and it sets no maximum.
 - Necessary for energy and absorption of fat-soluble vitamins.
 - Supplying omega fatty acids supports the absorption of vitamins A, D, E and K.
 
@@ -88,11 +89,7 @@ The "until about 6 months" limit applies to breeds **over** 15 kg as adults: the
 - Puppies need higher levels of iron, zinc, copper, sodium, B-complex and vitamin E (at least 50 IU/kg dry matter) for immune and cognitive development.
 - The vitamin E figure matches FEDIAF's growth minimum (5 IU per 100 g dry matter, p. 15).
 
-## Open points for the owner
+## Open points (need research first)
 
-1. **Adult recipes between 1.2:1 and 2:1.** Above the owner's range but within FEDIAF's maximum. Proposed: a gentle note, with a warning only above 2:1.
-2. **Puppies under 14 weeks.** The owner's protein (23%) and phosphorus (0.8%) are below FEDIAF's minimums (25% and 0.9%). Proposed: use FEDIAF's figures at that age.
-3. **Puppy fat minimum.** Proposed: 8.5% for puppies, 8% for adults.
-4. **Measuring basis.** Confirm the two rows marked "proposed" in the table above.
-5. **Cooking water.** Which loss should the app use when the water is poured away, within the 40–65% range?
-6. **Source of the owner's figures.** They come from the "Cooking recipes" spreadsheet, whose References tab lists an AAFCO document. NRC 2006 and AAFCO have not been checked directly yet.
+1. **Cooking water.** Which loss should the app use when the water is poured away, within the 40–65% range?
+2. **Source of the owner's figures.** They come from the "Cooking recipes" spreadsheet, whose References tab lists an AAFCO document. NRC 2006 and AAFCO have not been checked directly yet.

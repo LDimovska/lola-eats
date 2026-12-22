@@ -63,7 +63,7 @@ The owner's full list is in [nutrition-rules.md](nutrition-rules.md). In short:
 ### Raw, cooked and dry matter
 
 - Ingredients are weighed and entered **before cooking**.
-- **Dry matter** (the food with its water removed) is proposed for the protein, fat, carbohydrate and fibre checks, so wet and dry foods can be compared fairly. Totals, calories and Ca:P don't use it.
+- **Dry matter** (the food with its water removed) is the basis for the protein, fat, carbohydrate and fibre checks, so wet and dry foods can be compared fairly. Vitamins and minerals are checked per 1000 kcal. Totals, calories and Ca:P use neither.
 - Water lost in cooking doesn't change Ca:P. Phosphorus poured away with the cooking water does, so the app must account for it.
 - Every percentage in the app says which basis it uses. Full table in [nutrition-rules.md](nutrition-rules.md).
 
@@ -101,6 +101,5 @@ The owner's full list is in [nutrition-rules.md](nutrition-rules.md). In short:
 
 ## Open questions
 
-- Confirm the measuring basis for the checks. Proposed: % of dry matter for protein, fat, carbs and fibre; amounts per 1000 kcal for minerals and vitamins.
 - Which vitamins and minerals go in first, in Phase 1? The spreadsheet adds fibre; the reference recipes in `poodle-nutrition/` also track zinc, copper, iron, vitamins D and E, omega-3, and amino acids.
 - Will you and your partner share the same dogs and recipes under one account, or two accounts sharing a household?

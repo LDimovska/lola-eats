@@ -40,7 +40,7 @@ Goal: a complete, useful calculator on its own. The owner builds a recipe and se
 **1c. Live guideline checklist**
 
 - Guidelines shown beside the recipe and updated as ingredients change: met, not yet met, too high, or no data.
-- Guidelines are hard-coded from [nutrition-rules.md](nutrition-rules.md), for puppies and adults.
+- Guidelines are hard-coded from [nutrition-rules.md](nutrition-rules.md), for puppies under 14 weeks, puppies from 14 weeks, and adults.
 - An ingredient with missing data shows as "no data", never as zero.
 - Disclaimer always visible.
 
