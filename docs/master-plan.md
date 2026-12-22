@@ -57,7 +57,7 @@ The owner's full list is in [nutrition-rules.md](nutrition-rules.md). In short:
 
 - **Ca:P uses total phosphorus**, from every ingredient.
 - Eggshell powder is the calcium source and is calculated automatically. Today it uses meat phosphorus only; it will change to total phosphorus (Phase 1).
-- Ca:P: 1–1.2:1 for adults; up to 2:1 for puppies (AAFCO). FEDIAF is stricter for mini poodle puppies: up to 1.6:1 before 14 weeks, then up to 1.8:1. The app aims for 1.2:1 and 2:1 today; new targets are proposed in the nutrition rules.
+- Ca:P target: 1.4:1 for puppies, 1.1:1 for adults. Puppy recipes get a warning above FEDIAF's limits (1.6:1 before 14 weeks, then 1.8:1). The app still aims for 2:1 and 1.2:1 until Phase 1 changes it.
 - NRC 2006 is the main reference; FEDIAF is the regional standard the app applies.
 
 ### Raw, cooked and dry matter

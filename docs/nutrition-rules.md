@@ -38,7 +38,12 @@ The app must label every percentage with its basis, because the same recipe give
 |---|---|---|
 | Calcium | about 1.0–1.2% | 0.5–0.6% |
 | Phosphorus | 0.8% | 0.5% |
-| Ca:P | up to 2:1 (AAFCO, as cited by the owner) | 1–1.2:1 |
+| Ca:P range | 1:1 up to FEDIAF's limit for the age (next table) | 1–1.2:1 |
+| **Ca:P the app aims for** | **1.4:1** | **1.1:1** |
+
+- The puppy target is the middle of the owner's own figures (1.1% calcium ÷ 0.8% phosphorus).
+- The app warns when a puppy recipe goes above FEDIAF's limit: **1.6:1** under 14 weeks, **1.8:1** from 14 weeks. AAFCO allows up to 2:1 (as cited by the owner), but the app follows the stricter FEDIAF limit.
+- The adult target sits inside the range, so rounding doesn't push a recipe past 1.2:1.
 
 For comparison, FEDIAF's figures for dogs with an adult weight **up to 15 kg**, which includes mini poodles (% of dry matter, pp. 15 and 21):
 
@@ -73,7 +78,8 @@ The "until about 6 months" limit applies to breeds **over** 15 kg as adults: the
 
 - **Not an essential nutrient**, but useful for keeping stools consistent.
 - Most commercial diets have between 2% and 5%.
-- Minimum 2.5–4.5%, **maximum 14%** (owner's earlier figures).
+- **Below 2%:** a gentle note, not an unmet requirement. This replaces the earlier 2.5–4.5% minimum.
+- **Maximum 14%.**
 - The owner treats crude fibre and fibre as the same, so the app shows one fibre number.
 - Caution: laboratories measure them differently. "Crude fibre" (pet food labels) misses most soluble fibre, so "total dietary fibre" (most human food databases) reads higher for the same food. The source of each fibre value must say which one it is.
 
@@ -84,12 +90,9 @@ The "until about 6 months" limit applies to breeds **over** 15 kg as adults: the
 
 ## Open points for the owner
 
-1. **Puppy Ca:P maximum.** 2:1 is above FEDIAF's limit at every puppy age. Proposed: warn above FEDIAF's 1.6:1 (under 14 weeks) and 1.8:1 (from 14 weeks), because the app follows FEDIAF.
-2. **Puppy Ca:P target.** 2:1 is a ceiling, but the app's eggshell calculation aims for exactly 2:1. Proposed: aim for 1.4:1, the middle of the owner's own figures (1.1% calcium ÷ 0.8% phosphorus).
-3. **Adult Ca:P target.** The app aims for 1.2:1, the top edge of the 1–1.2:1 range, so rounding can push a recipe just over. Proposed: aim for 1.1:1, and show a gentle note, not a warning, between 1.2:1 and FEDIAF's maximum of 2:1.
-4. **Puppies under 14 weeks.** The owner's protein (23%) and phosphorus (0.8%) are below FEDIAF's minimums (25% and 0.9%). Proposed: use FEDIAF's figures at that age.
-5. **Puppy fat minimum.** Proposed: 8.5% for puppies, 8% for adults.
-6. **Fibre minimum.** Proposed: since fibre isn't essential, show a gentle note below 2% instead of an unmet requirement, and keep 14% as the maximum. This would replace the 2.5–4.5% minimum.
-7. **Measuring basis.** Confirm the two rows marked "proposed" in the table above.
-8. **Cooking water.** Which loss should the app use when the water is poured away, within the 40–65% range?
-9. **Source of the owner's figures.** They come from the "Cooking recipes" spreadsheet, whose References tab lists an AAFCO document. NRC 2006 and AAFCO have not been checked directly yet.
+1. **Adult recipes between 1.2:1 and 2:1.** Above the owner's range but within FEDIAF's maximum. Proposed: a gentle note, with a warning only above 2:1.
+2. **Puppies under 14 weeks.** The owner's protein (23%) and phosphorus (0.8%) are below FEDIAF's minimums (25% and 0.9%). Proposed: use FEDIAF's figures at that age.
+3. **Puppy fat minimum.** Proposed: 8.5% for puppies, 8% for adults.
+4. **Measuring basis.** Confirm the two rows marked "proposed" in the table above.
+5. **Cooking water.** Which loss should the app use when the water is poured away, within the 40–65% range?
+6. **Source of the owner's figures.** They come from the "Cooking recipes" spreadsheet, whose References tab lists an AAFCO document. NRC 2006 and AAFCO have not been checked directly yet.

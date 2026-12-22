@@ -21,10 +21,10 @@ _Last updated: 2026-12-22. Phases follow [implementation-plan.md](implementation
 
 **1a. Correct numbers**
 
-- [ ] **Settle the open points in [nutrition-rules.md](nutrition-rules.md)** (owner). The Ca:P and checklist tasks depend on them.
+- [ ] **Settle the open points in [nutrition-rules.md](nutrition-rules.md)** (owner). The checklist tasks depend on them.
 - [ ] **Eggshell from total phosphorus.** `getEffectiveRecipeLines` counts meat/organ phosphorus only; change it to count every ingredient, like the summary and warnings already do. Rename the "auto from meat P" labels.
-- [ ] **Puppy Ca:P target and warning.** The app aims for 2:1, which is a ceiling, and FEDIAF's limit is lower. Rounding can also give 2.06 and trigger "high calcium". Make target and warning range depend on age. Example to test: 8-month puppy, 100 g chicken thigh + auto eggshell.
-- [ ] **Adult Ca:P target and warning.** Aim inside the 1–1.2:1 range, with room for rounding.
+- [ ] **Puppy Ca:P target and warning.** Decided: aim for 1.4:1 (the app uses 2:1 today); warn above 1.6:1 under 14 weeks and above 1.8:1 from 14 weeks. Example to test: 8-month puppy, 100 g chicken thigh + auto eggshell.
+- [ ] **Adult Ca:P target and warning.** Decided: aim for 1.1:1 (the app uses 1.2:1 today). The range is 1–1.2:1.
 - [ ] **Ingredient data review (owner approves each change).**
   - [ ] List ingredients whose calories don't match protein×4 + fat×9 + carbs×4 (e.g. beef muscle: 250 kcal listed vs 158 from macros; same value in the spreadsheet).
   - [ ] Owner decides the correct values and their source.
@@ -43,6 +43,7 @@ _Last updated: 2026-12-22. Phases follow [implementation-plan.md](implementation
 
 - [ ] Hard-code the guidelines from the nutrition rules, for puppies and adults, with tests.
 - [ ] Show them beside the recipe, updated live: met, not yet met, too high, no data.
+- [ ] Fibre: gentle note below 2%, too high above 14%.
 - [ ] Keep the disclaimer visible on the same screen.
 
 **1d. Cost per recipe**
