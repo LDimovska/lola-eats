@@ -63,7 +63,7 @@ The owner's full list is in [nutrition-rules.md](nutrition-rules.md). In short:
 ### Raw, cooked and dry matter
 
 - Ingredients are weighed and entered **before cooking**.
-- **Dry matter** (the food with its water removed) is the basis for the protein, fat, carbohydrate and fibre checks, so wet and dry foods can be compared fairly. Vitamins and minerals are checked per 1000 kcal. Totals, calories and Ca:P use neither.
+- **Dry matter** (the food with its water removed) is the basis for the protein, fat, carbohydrate, fibre, calcium and phosphorus checks, so wet and dry foods can be compared fairly. Vitamins and all other minerals are checked per 1000 kcal. Totals, calories and Ca:P use neither.
 - Water lost in cooking doesn't change Ca:P. Phosphorus poured away with the cooking water does, so the app must account for it.
 - Every percentage in the app says which basis it uses. Full table in [nutrition-rules.md](nutrition-rules.md).
 
