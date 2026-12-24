@@ -1,9 +1,5 @@
 import type { Ingredient, RecipeLine } from './nutrition-data'
-import {
-  EGGSHELL_POWDER_ID,
-  INGREDIENTS_BY_ID,
-  MEAT_CATEGORIES,
-} from './nutrition-data'
+import { EGGSHELL_POWDER_ID, INGREDIENTS_BY_ID } from './nutrition-data'
 
 export interface NutritionTotals {
   totalGrams: number
@@ -132,27 +128,59 @@ export function computeNutrition(
   return totals
 }
 
-/**
- * Ca:P target used for eggshell auto-calculation.
- *
- * Growth/pup diets generally require higher Ca and P targets than adult diets.
- * For your mini poodle, we switch to adult ratio at `MINI_Poodle_ADULT_CUTOFF_MONTHS`.
- *
- * These are simplified educational targets (not vet-calculated formulation).
- */
-const GROWTH_CA_P_RATIO = 2
-const ADULT_CA_P_RATIO = 1.2
-const MINI_PUPPY_ADULT_CUTOFF_MONTHS = 12
-
-function getTargetCaPRatio(ageMonths: number): number {
-  if (!Number.isFinite(ageMonths) || ageMonths <= 0) return ADULT_CA_P_RATIO
-  return ageMonths < MINI_PUPPY_ADULT_CUTOFF_MONTHS ? GROWTH_CA_P_RATIO : ADULT_CA_P_RATIO
+interface CalciumPhosphorusRule {
+  /** Ca:P the automatic eggshell amount aims for. */
+  target: number
+  /** Above this, a gentle note. */
+  noteAbove: number
+  /** Above this, a warning. */
+  warnAbove: number
+  /** Who the rule is for, as shown in messages. */
+  label: string
 }
 
 /**
- * Returns recipe lines with auto eggshell powder amount computed from meat phosphorus.
- * Only lines with ingredientId === EGGSHELL_POWDER_ID and auto === true are updated;
- * phosphorus from ingredients in MEAT_CATEGORIES is used to compute required calcium.
+ * Ca:P rules by age, from docs/nutrition-rules.md. Targets are the owner's;
+ * warning limits are FEDIAF's (September 2025, Table III-3a) for dogs with an
+ * adult weight up to 15 kg.
+ */
+const YOUNG_PUPPY_CA_P: CalciumPhosphorusRule = {
+  target: 1.4,
+  noteAbove: 1.6,
+  warnAbove: 1.6,
+  label: 'puppies up to 3 months old',
+}
+const PUPPY_CA_P: CalciumPhosphorusRule = {
+  target: 1.4,
+  noteAbove: 1.8,
+  warnAbove: 1.8,
+  label: 'puppies over 3 months old',
+}
+const ADULT_CA_P: CalciumPhosphorusRule = {
+  target: 1.1,
+  noteAbove: 1.2,
+  warnAbove: 2,
+  label: 'adult dogs',
+}
+
+/**
+ * FEDIAF's stricter limit ends at 14 weeks (about 3.2 months). Age is stored in
+ * whole months, so the stricter limit is kept through month 3.
+ */
+const YOUNG_PUPPY_MAX_MONTHS = 3
+const MINI_PUPPY_ADULT_CUTOFF_MONTHS = 12
+
+function getCalciumPhosphorusRule(ageMonths: number | undefined): CalciumPhosphorusRule {
+  if (ageMonths == null || !Number.isFinite(ageMonths) || ageMonths <= 0) return ADULT_CA_P
+  if (ageMonths <= YOUNG_PUPPY_MAX_MONTHS) return YOUNG_PUPPY_CA_P
+  return ageMonths < MINI_PUPPY_ADULT_CUTOFF_MONTHS ? PUPPY_CA_P : ADULT_CA_P
+}
+
+/**
+ * Returns recipe lines with the automatic eggshell amount filled in, so the recipe
+ * reaches the Ca:P target for the dog's age. Phosphorus and calcium are counted from
+ * every ingredient. Only a line with ingredientId === EGGSHELL_POWDER_ID and
+ * auto === true is changed.
  */
 export function getEffectiveRecipeLines(lines: RecipeLine[], ageMonths: number): RecipeLine[] {
   const autoEggshellIndex = lines.findIndex(
@@ -160,13 +188,7 @@ export function getEffectiveRecipeLines(lines: RecipeLine[], ageMonths: number):
   )
   if (autoEggshellIndex < 0) return lines
 
-  const meatIds = new Set(
-    Object.values(INGREDIENTS_BY_ID)
-      .filter((i) => MEAT_CATEGORIES.includes(i.category))
-      .map((i) => i.id),
-  )
-
-  let phosphorusFromMeatMg = 0
+  let phosphorusMg = 0
   let calciumFromOthersMg = 0
 
   for (let i = 0; i < lines.length; i++) {
@@ -175,14 +197,11 @@ export function getEffectiveRecipeLines(lines: RecipeLine[], ageMonths: number):
     const ing = INGREDIENTS_BY_ID[line.ingredientId]
     if (!ing || line.grams <= 0) continue
     const factor = line.grams / 100
-    if (meatIds.has(line.ingredientId)) {
-      phosphorusFromMeatMg += ing.phosphorusMgPer100g * factor
-    }
+    phosphorusMg += ing.phosphorusMgPer100g * factor
     calciumFromOthersMg += ing.calciumMgPer100g * factor
   }
 
-  const targetCaPRatio = getTargetCaPRatio(ageMonths)
-  const requiredCalciumMg = phosphorusFromMeatMg * targetCaPRatio
+  const requiredCalciumMg = phosphorusMg * getCalciumPhosphorusRule(ageMonths).target
   const needCalciumMg = requiredCalciumMg - calciumFromOthersMg
   const eggshellIng = INGREDIENTS_BY_ID[EGGSHELL_POWDER_ID]
   const caPer100g = eggshellIng?.calciumMgPer100g ?? 40000
@@ -351,28 +370,34 @@ export function evaluateGuidelines(
         'Calcium appears in the recipe but phosphorus is very low or missing. Dogs need both; most real-world recipes will have some phosphorus from meat, organs, or grains.',
     })
   } else if (totals.calciumToPhosphorusRatio != null) {
-    const ratio = totals.calciumToPhosphorusRatio
+    const rule = getCalciumPhosphorusRule(context?.profile?.ageMonths)
+    // Compare the same two decimals the summary shows, so the two never disagree.
+    const ratio = Math.round(totals.calciumToPhosphorusRatio * 100) / 100
+    const shown = `${ratio.toFixed(2)}:1`
 
     if (ratio < 1) {
       results.push({
         type: 'warning',
         title: 'Low calcium relative to phosphorus',
-        message:
-          'The calcium-to-phosphorus ratio is below 1:1. Many guidelines suggest keeping Ca:P at least around 1.1–1.2:1 for adult dogs; consider adding an appropriate calcium source.',
+        message: `The calcium-to-phosphorus ratio is ${shown}, below 1:1. For ${rule.label}, aim for about ${rule.target}:1; adding eggshell powder can balance it.`,
       })
-    } else if (ratio > 2) {
+    } else if (ratio > rule.warnAbove) {
       results.push({
         type: 'warning',
         title: 'High calcium relative to phosphorus',
-        message:
-          'The calcium-to-phosphorus ratio appears to be above about 2:1. Excessive calcium relative to phosphorus can also be problematic, especially for growing dogs.',
+        message: `The calcium-to-phosphorus ratio is ${shown}, above the FEDIAF maximum of ${rule.warnAbove}:1 for ${rule.label}. Too much calcium can be a problem, especially for growing dogs; aim for about ${rule.target}:1.`,
+      })
+    } else if (ratio > rule.noteAbove) {
+      results.push({
+        type: 'info',
+        title: 'Calcium is a little high',
+        message: `The calcium-to-phosphorus ratio is ${shown}. That is within the FEDIAF maximum of ${rule.warnAbove}:1 for ${rule.label}, but above the 1–${rule.noteAbove}:1 this app aims for.`,
       })
     } else {
       results.push({
         type: 'ok',
-        title: 'Calcium to phosphorus ratio is in a broad acceptable range',
-        message:
-          'The estimated calcium-to-phosphorus ratio is roughly between 1:1 and 2:1. This is a broad, approximate range often suggested for adult dogs in resources such as NRC and WSAVA. Always confirm with a qualified veterinary nutrition resource for your specific dog.',
+        title: 'Calcium to phosphorus ratio is in range',
+        message: `The calcium-to-phosphorus ratio is ${shown}, within 1–${rule.noteAbove}:1 for ${rule.label}. These are approximate values; please confirm them with a veterinary nutrition professional for your dog.`,
       })
     }
   }

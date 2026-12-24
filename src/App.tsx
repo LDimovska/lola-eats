@@ -315,7 +315,7 @@ function RecipeForm({
               {isAutoEggshell ? (
                 <span
                   className="recipe-amount-auto"
-                  title="Calculated from meat phosphorus to balance Ca:P"
+                  title="Calculated from the phosphorus in all ingredients to balance Ca:P"
                 >
                   {line.grams > 0 ? line.grams.toFixed(1) : '0'} (auto)
                 </span>

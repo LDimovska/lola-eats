@@ -9,12 +9,9 @@ import {
   getEffectiveRecipeLines,
 } from './nutrition-utils'
 
-// Tests marked `it.fails` describe rules the owner has decided but the app does
-// not follow yet (docs/tasks.md, Phase 1a). They pass while the app is wrong and
-// break once it is fixed: then change `it.fails` to `it`.
-
 const ADULT_MONTHS = 36
 const PUPPY_MONTHS = 8
+const YOUNG_PUPPY_MONTHS = 3
 
 function line(ingredientId: string, grams: number): RecipeLine {
   return { id: `${ingredientId}-line`, ingredientId, grams }
@@ -45,8 +42,31 @@ function totalsWith(overrides: Partial<NutritionTotals>): NutritionTotals {
   }
 }
 
+const ADULT_DOG: DogProfile = {
+  breed: 'Miniature Poodle',
+  weightKg: 6,
+  ageMonths: ADULT_MONTHS,
+  sex: 'female',
+  neuterStatus: 'neutered',
+  activityLevel: 'normal',
+}
+
 function titles(totals: NutritionTotals): string[] {
   return evaluateGuidelines(totals).map((r) => r.title)
+}
+
+const LOW = 'Low calcium relative to phosphorus'
+const IN_RANGE = 'Calcium to phosphorus ratio is in range'
+const A_LITTLE_HIGH = 'Calcium is a little high'
+const HIGH = 'High calcium relative to phosphorus'
+
+function calciumResult(ratio: number, ageMonths?: number) {
+  const context = ageMonths == null ? undefined : { profile: { ...ADULT_DOG, ageMonths } }
+  const found = evaluateGuidelines(totalsWith({ calciumToPhosphorusRatio: ratio }), context).filter(
+    (r) => [LOW, IN_RANGE, A_LITTLE_HIGH, HIGH].includes(r.title),
+  )
+  expect(found).toHaveLength(1)
+  return found[0]
 }
 
 describe('ingredient list', () => {
@@ -167,7 +187,7 @@ describe('getEffectiveRecipeLines (automatic eggshell)', () => {
     expect(eggshellGrams(lines, ADULT_MONTHS)).toBe(0)
   })
 
-  it.fails('counts phosphorus from plants too', () => {
+  it('counts phosphorus from plants too', () => {
     const meatOnly = [line('chicken_thigh', 1000), autoEggshell]
     const withPlant = [...meatOnly, line('pumpkin_seeds_ground', 100)]
     expect(eggshellGrams(withPlant, ADULT_MONTHS)).toBeGreaterThan(
@@ -175,28 +195,32 @@ describe('getEffectiveRecipeLines (automatic eggshell)', () => {
     )
   })
 
-  it.fails('aims for 1.4:1 for puppies', () => {
-    expect(balancedRatio([line('chicken_thigh', 1000), autoEggshell], PUPPY_MONTHS)).toBeCloseTo(
-      1.4,
-      1,
-    )
-  })
+  // Meat, organ, grain, vegetable and seeds, so every kind of phosphorus is included.
+  const mixedRecipe = [
+    line('chicken_thigh', 500),
+    line('chicken_liver', 100),
+    line('white_rice_cooked', 200),
+    line('carrot_raw', 100),
+    line('pumpkin_seeds_ground', 50),
+    autoEggshell,
+  ]
 
-  it.fails('aims for 1.1:1 for adults', () => {
-    expect(balancedRatio([line('chicken_thigh', 1000), autoEggshell], ADULT_MONTHS)).toBeCloseTo(
-      1.1,
-      1,
-    )
+  it.each([
+    ['1.4:1 at 1 month', 1, 1.4],
+    ['1.4:1 at 11 months', 11, 1.4],
+    ['1.1:1 at 12 months', 12, 1.1],
+    ['1.1:1 at 3 years', 36, 1.1],
+    ['the adult 1.1:1 when the age is missing', 0, 1.1],
+  ])('aims for %s', (_name, ageMonths, target) => {
+    const ratio = balancedRatio(mixedRecipe, ageMonths) ?? 0
+    expect(Math.abs(ratio - target)).toBeLessThan(0.02)
   })
 })
 
 describe('estimateDailyEnergyRequirement', () => {
   const dog = (weightKg: number, activityLevel: ActivityLevel = 'normal'): DogProfile => ({
-    breed: 'Miniature Poodle',
+    ...ADULT_DOG,
     weightKg,
-    ageMonths: ADULT_MONTHS,
-    sex: 'female',
-    neuterStatus: 'neutered',
     activityLevel,
   })
 
@@ -238,8 +262,6 @@ describe('evaluateGuidelines', () => {
     ['Very high protein', { proteinPctCalories: 51 }],
     ['Very low fat', { fatPctCalories: 9 }],
     ['Very high fat', { fatPctCalories: 61 }],
-    ['Low calcium relative to phosphorus', { calciumToPhosphorusRatio: 0.9 }],
-    ['High calcium relative to phosphorus', { calciumToPhosphorusRatio: 2.1 }],
   ])('warns: %s', (title, overrides) => {
     expect(titles(totalsWith({}))).not.toContain(title)
     expect(evaluateGuidelines(totalsWith(overrides))).toContainEqual(
@@ -247,13 +269,34 @@ describe('evaluateGuidelines', () => {
     )
   })
 
-  it('accepts a Ca:P of 1.2:1', () => {
-    expect(evaluateGuidelines(totalsWith({}))).toContainEqual(
-      expect.objectContaining({
-        type: 'ok',
-        title: 'Calcium to phosphorus ratio is in a broad acceptable range',
-      }),
-    )
+  it.each([
+    // Up to 3 months: warn above 1.6:1
+    [YOUNG_PUPPY_MONTHS, 0.99, 'warning', LOW],
+    [YOUNG_PUPPY_MONTHS, 1, 'ok', IN_RANGE],
+    [YOUNG_PUPPY_MONTHS, 1.6, 'ok', IN_RANGE],
+    [YOUNG_PUPPY_MONTHS, 1.61, 'warning', HIGH],
+    // From 4 months to under a year: warn above 1.8:1
+    [4, 0.99, 'warning', LOW],
+    [4, 1.61, 'ok', IN_RANGE],
+    [11, 1.8, 'ok', IN_RANGE],
+    [11, 1.81, 'warning', HIGH],
+    // Adults: note above 1.2:1, warn above 2:1
+    [12, 0.99, 'warning', LOW],
+    [12, 1.2, 'ok', IN_RANGE],
+    [12, 1.21, 'info', A_LITTLE_HIGH],
+    [ADULT_MONTHS, 2, 'info', A_LITTLE_HIGH],
+    [ADULT_MONTHS, 2.01, 'warning', HIGH],
+  ])('at %i months, Ca:P %f gives "%s: %s"', (ageMonths, ratio, type, title) => {
+    expect(calciumResult(ratio, ageMonths)).toMatchObject({ type, title })
+  })
+
+  it('uses the adult Ca:P limits when there is no dog profile', () => {
+    expect(calciumResult(1.5)).toMatchObject({ type: 'info', title: A_LITTLE_HIGH })
+  })
+
+  it('judges the same rounded Ca:P the summary shows', () => {
+    expect(calciumResult(1.204, ADULT_MONTHS).type).toBe('ok')
+    expect(calciumResult(1.206, ADULT_MONTHS).type).toBe('info')
   })
 
   it('compares the recipe with the daily energy estimate', () => {
@@ -264,8 +307,11 @@ describe('evaluateGuidelines', () => {
     expect(energy?.message).toContain('50%')
   })
 
-  it.fails('does not warn about calcium in a puppy recipe the app balanced itself', () => {
-    const lines = getEffectiveRecipeLines([line('chicken_thigh', 100), autoEggshell], PUPPY_MONTHS)
-    expect(titles(computeNutrition(lines))).not.toContain('High calcium relative to phosphorus')
-  })
+  it.each([YOUNG_PUPPY_MONTHS, PUPPY_MONTHS, ADULT_MONTHS])(
+    'accepts the calcium in a small recipe the app balanced itself (%i months)',
+    (ageMonths) => {
+      const ratio = balancedRatio([line('chicken_thigh', 100), autoEggshell], ageMonths) ?? 0
+      expect(calciumResult(ratio, ageMonths).type).toBe('ok')
+    },
+  )
 })

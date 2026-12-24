@@ -34,7 +34,7 @@ export interface RecipeLine {
   id: string
   ingredientId: string
   grams: number
-  /** When true, grams are computed from meat phosphorus to balance Ca:P (eggshell powder only). */
+  /** When true, grams are computed from the recipe's phosphorus to balance Ca:P (eggshell powder only). */
   auto?: boolean
 }
 
@@ -308,7 +308,7 @@ export const INGREDIENTS: Ingredient[] = [
   },
   {
     id: EGGSHELL_POWDER_ID,
-    name: 'Eggshell powder (auto from meat P)',
+    name: 'Eggshell powder',
     category: 'supplement',
     caloriesPer100g: 0,
     proteinPer100g: 0,

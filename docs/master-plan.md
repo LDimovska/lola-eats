@@ -1,6 +1,6 @@
 # Lola Eats: Master Plan
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-24_
 
 ## What we're building
 
@@ -56,8 +56,8 @@ A nutrition calculator for mini poodles, useful on its own without an account. I
 The owner's full list is in [nutrition-rules.md](nutrition-rules.md). In short:
 
 - **Ca:P uses total phosphorus**, from every ingredient.
-- Eggshell powder is the calcium source and is calculated automatically. Today it uses meat phosphorus only; it will change to total phosphorus (Phase 1).
-- Ca:P target: 1.4:1 for puppies, 1.1:1 for adults. Puppy recipes get a warning above FEDIAF's limits (1.6:1 before 14 weeks, then 1.8:1). The app still aims for 2:1 and 1.2:1 until Phase 1 changes it.
+- Eggshell powder is the calcium source and is calculated automatically. It counts phosphorus from every ingredient.
+- Ca:P target: 1.4:1 for puppies, 1.1:1 for adults. Puppy recipes get a warning above FEDIAF's limits (1.6:1 before 14 weeks, then 1.8:1).
 - NRC 2006 is the main reference; FEDIAF is the regional standard the app applies.
 
 ### Raw, cooked and dry matter
@@ -67,13 +67,13 @@ The owner's full list is in [nutrition-rules.md](nutrition-rules.md). In short:
 - Water lost in cooking doesn't change Ca:P. Phosphorus poured away with the cooking water does, so the app must account for it.
 - Every percentage in the app says which basis it uses. Full table in [nutrition-rules.md](nutrition-rules.md).
 
-## Current state (2026-12-21)
+## Current state (2026-12-24)
 
 - React 19 + TypeScript + Vite single-page app, no backend, deployed to GitHub Pages from `master`.
 - One dog profile (not saved), one recipe at a time, 25 hard-coded ingredients.
 - Shows calories, protein, fat, carbs, calcium, phosphorus and Ca:P, plus guideline notes.
 - Saved recipes and a "cook mode" stored in the browser (localStorage).
-- No tests, no PWA, no accounts.
+- Tests for the calculations, run on GitHub with every push. No PWA, no accounts.
 - The "Cooking recipes" spreadsheet also tracks **fibre** and **prices**, which the app does not yet.
 
 ## Tech direction

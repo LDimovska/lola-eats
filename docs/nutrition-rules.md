@@ -1,6 +1,6 @@
 # Lola Eats: Nutrition Rules
 
-_Last updated: 2026-12-22. Rules set by the owner. The agent never changes a value here without asking._
+_Last updated: 2026-12-24. Rules set by the owner. The agent never changes a value here without asking._
 
 ## Reference standards
 
@@ -43,6 +43,7 @@ The app must label every percentage with its basis, because the same recipe give
 
 - The puppy target is the middle of the owner's own figures (1.1% calcium ÷ 0.8% phosphorus).
 - The app warns when a puppy recipe goes above FEDIAF's limit: **1.6:1** under 14 weeks, **1.8:1** from 14 weeks. AAFCO allows up to 2:1 (as cited by the owner), but the app follows the stricter FEDIAF limit.
+- The app stores age in whole months, so it keeps the stricter 1.6:1 limit through month 3 (14 weeks is about 3.2 months).
 - The adult target sits inside the range, so rounding doesn't push a recipe past 1.2:1.
 - Adult recipes between 1.2:1 and 2:1 get a gentle note. The app warns only above **2:1**, FEDIAF's adult maximum.
 

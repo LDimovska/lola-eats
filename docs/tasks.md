@@ -1,17 +1,17 @@
 # Lola Eats: Tasks
 
-_Last updated: 2026-12-22. Phases follow [implementation-plan.md](implementation-plan.md). Tick a box only when the owner has approved the change._
+_Last updated: 2026-12-24. Phases follow [implementation-plan.md](implementation-plan.md). Tick a box only when the owner has approved the change._
 
 ## Phase 0: Foundations
 
 - [x] **Commit the planning docs** on `dev`. _Approved and pushed 2026-12-22._
-- [ ] **Add tests and a test runner.** _Built 2026-12-22, waiting for the owner. Known bugs are marked `it.fails`; change them to `it` when fixed in Phase 1a._
-  - [ ] Add Vitest and an `npm test` script.
-  - [ ] Unit tests for `computeNutrition`, `getEffectiveRecipeLines`, `estimateDailyEnergyRequirement`, `evaluateGuidelines` (`src/nutrition-utils.ts`).
-  - [ ] Run tests and lint in a GitHub Actions workflow on every push and pull request.
+- [x] **Add tests and a test runner.** _Approved and pushed 2026-12-24._
+  - [x] Add Vitest and an `npm test` script.
+  - [x] Unit tests for `computeNutrition`, `getEffectiveRecipeLines`, `estimateDailyEnergyRequirement`, `evaluateGuidelines` (`src/nutrition-utils.ts`).
+  - [x] Run tests and lint in a GitHub Actions workflow on every push and pull request.
 - [ ] **Branch workflow.**
   - [ ] Confirm GitHub Pages deploys from `master` only (it does today).
-  - [ ] Bring `dev` up to date with `master`. _Merged locally 2026-12-22, waiting for the owner._
+  - [x] Bring `dev` up to date with `master`. _Approved and pushed 2026-12-24._
   - [ ] Decide the staging address (see open questions in the implementation plan).
   - [ ] Add an approval step to the `github-pages` environment.
   - [ ] Optional: protect `master` so it only changes through an approved pull request.
@@ -21,9 +21,9 @@ _Last updated: 2026-12-22. Phases follow [implementation-plan.md](implementation
 
 **1a. Correct numbers**
 
-- [ ] **Eggshell from total phosphorus.** `getEffectiveRecipeLines` counts meat/organ phosphorus only; change it to count every ingredient, like the summary and warnings already do. Rename the "auto from meat P" labels.
-- [ ] **Puppy Ca:P target and warning.** Decided: aim for 1.4:1 (the app uses 2:1 today); warn above 1.6:1 under 14 weeks and above 1.8:1 from 14 weeks. Example to test: 8-month puppy, 100 g chicken thigh + auto eggshell.
-- [ ] **Adult Ca:P target and warning.** Decided: aim for 1.1:1 (the app uses 1.2:1 today). The range is 1–1.2:1; gentle note from 1.2:1 to 2:1, warning above 2:1.
+- [ ] **Eggshell from total phosphorus.** _Built 2026-12-24, waiting for the owner._ Counts every ingredient; "auto from meat P" labels renamed.
+- [ ] **Puppy Ca:P target and warning.** _Built 2026-12-24, waiting for the owner._ Aims for 1.4:1; warns above 1.6:1 through month 3 and above 1.8:1 from month 4.
+- [ ] **Adult Ca:P target and warning.** _Built 2026-12-24, waiting for the owner._ Aims for 1.1:1; gentle note above 1.2:1, warning above 2:1.
 - [ ] **Ingredient data review (owner approves each change).**
   - [ ] List ingredients whose calories don't match protein×4 + fat×9 + carbs×4 (e.g. beef muscle: 250 kcal listed vs 158 from macros; same value in the spreadsheet).
   - [ ] Owner decides the correct values and their source.
