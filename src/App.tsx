@@ -14,6 +14,7 @@ import type {
   NutritionTotals,
 } from './nutrition-utils'
 import {
+  DISCLAIMER,
   computeNutrition,
   estimateDailyEnergyRequirement,
   evaluateGuidelines,
@@ -759,10 +760,7 @@ function App() {
       </main>
 
       <footer className="app-footer">
-        <p className="disclaimer">
-          This app uses simplified ingredient data and broad, non-veterinary guidelines. Always
-          consult a qualified veterinary nutritionist before relying on any homemade diet.
-        </p>
+        <p className="disclaimer">{DISCLAIMER}</p>
       </footer>
     </div>
   )

@@ -21,9 +21,10 @@ _Last updated: 2026-12-24. Phases follow [implementation-plan.md](implementation
 
 **1a. Correct numbers**
 
-- [ ] **Eggshell from total phosphorus.** _Built 2026-12-24, waiting for the owner._ Counts every ingredient; "auto from meat P" labels renamed.
-- [ ] **Puppy Ca:P target and warning.** _Built 2026-12-24, waiting for the owner._ Aims for 1.4:1; warns above 1.6:1 through month 3 and above 1.8:1 from month 4.
-- [ ] **Adult Ca:P target and warning.** _Built 2026-12-24, waiting for the owner._ Aims for 1.1:1; gentle note above 1.2:1, warning above 2:1.
+- [x] **Eggshell from total phosphorus.** _Approved and pushed 2026-12-24._ Counts every ingredient; "auto from meat P" labels renamed.
+- [x] **Puppy Ca:P target and warning.** _Approved and pushed 2026-12-24._ Aims for 1.4:1; warns above 1.6:1 through month 3 and above 1.8:1 from month 4.
+- [x] **Adult Ca:P target and warning.** _Approved and pushed 2026-12-24._ Aims for 1.1:1; gentle note above 1.2:1, warning above 2:1.
+- [ ] **Disclaimer wording.** _Built 2026-12-24, waiting for the owner to approve the push._ Says the numbers come from research and AI, in the guidelines and the page footer.
 - [ ] **Ingredient data review (owner approves each change).**
   - [ ] List ingredients whose calories don't match protein×4 + fat×9 + carbs×4 (e.g. beef muscle: 250 kcal listed vs 158 from macros; same value in the spreadsheet).
   - [ ] Owner decides the correct values and their source.

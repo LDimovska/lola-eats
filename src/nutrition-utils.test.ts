@@ -3,6 +3,7 @@ import type { Ingredient, RecipeLine } from './nutrition-data'
 import { EGGSHELL_POWDER_ID, INGREDIENTS, INGREDIENTS_BY_ID } from './nutrition-data'
 import type { ActivityLevel, DogProfile, NutritionTotals } from './nutrition-utils'
 import {
+  DISCLAIMER,
   computeNutrition,
   estimateDailyEnergyRequirement,
   evaluateGuidelines,
@@ -252,9 +253,16 @@ describe('evaluateGuidelines', () => {
   })
 
   it('always ends with the disclaimer', () => {
-    const results = evaluateGuidelines(totalsWith({}))
-    expect(results.at(-1)?.title).toBe('Important note')
-    expect(results.at(-1)?.message).toContain('not a substitute')
+    expect(evaluateGuidelines(totalsWith({})).at(-1)).toMatchObject({
+      title: 'Important note',
+      message: DISCLAIMER,
+    })
+  })
+
+  it('says in the disclaimer what docs/rules.md requires', () => {
+    expect(DISCLAIMER).toContain('research and AI')
+    expect(DISCLAIMER).toContain('not from a certified veterinary nutritionist')
+    expect(DISCLAIMER).toContain('can contain mistakes')
   })
 
   it.each([

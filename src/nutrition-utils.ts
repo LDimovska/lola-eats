@@ -18,6 +18,10 @@ export interface NutritionTotals {
   calciumToPhosphorusRatio: number | null
 }
 
+/** Wording approved by the owner (docs/rules.md, rule 6). Keep it visible in the app. */
+export const DISCLAIMER =
+  'These numbers come from research and AI, not from a certified veterinary nutritionist, and they can contain mistakes. Please check with a vet or veterinary nutritionist before changing your dog\'s diet.'
+
 export type GuidelineType = 'ok' | 'warning' | 'info'
 
 export interface GuidelineResult {
@@ -430,8 +434,7 @@ export function evaluateGuidelines(
   results.push({
     type: 'info',
     title: 'Important note',
-    message:
-      'These numbers are approximate and for educational use only. They are not a substitute for a complete diet formulation by a qualified veterinary nutritionist or for official guidelines from bodies such as AAFCO, NRC, or WSAVA.',
+    message: DISCLAIMER,
   })
 
   return results
