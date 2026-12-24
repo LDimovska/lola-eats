@@ -24,12 +24,12 @@ _Last updated: 2026-12-24. Phases follow [implementation-plan.md](implementation
 - [x] **Eggshell from total phosphorus.** _Approved and pushed 2026-12-24._ Counts every ingredient; "auto from meat P" labels renamed.
 - [x] **Puppy Ca:P target and warning.** _Approved and pushed 2026-12-24._ Aims for 1.4:1; warns above 1.6:1 through month 3 and above 1.8:1 from month 4.
 - [x] **Adult Ca:P target and warning.** _Approved and pushed 2026-12-24._ Aims for 1.1:1; gentle note above 1.2:1, warning above 2:1.
-- [ ] **Disclaimer wording.** _Built 2026-12-24, waiting for the owner to approve the push._ Says the numbers come from research and AI, in the guidelines and the page footer.
+- [x] **Disclaimer wording.** _Approved and live 2026-12-24._ Says the numbers come from research and AI, in the guidelines and the page footer.
 - [ ] **Ingredient data review (owner approves each change).**
-  - [ ] List ingredients whose calories don't match protein×4 + fat×9 + carbs×4 (e.g. beef muscle: 250 kcal listed vs 158 from macros; same value in the spreadsheet).
+  - [ ] List entries that look wrong, with a proposed value and source. _Ready 2026-12-24 in [ingredient-review.md](ingredient-review.md), waiting for the owner._
   - [ ] Owner decides the correct values and their source.
   - [ ] Add a source field for each ingredient.
-- [ ] **Raw or cooked.** Weights are entered before cooking, but white rice, sweet potato, peas, pumpkin and boiled egg hold cooked values. Switch them to raw values, or label the weight field clearly. "Beef neck", "Salmon with skin" and others don't say which they are.
+- [ ] **Raw or cooked.** Weights are entered before cooking, but white rice, sweet potato, peas, pumpkin and boiled egg hold cooked values. Switch them to raw values, or label the weight field clearly. Chicken breast, beef neck and salmon also hold cooked values (see [ingredient-review.md](ingredient-review.md)).
 
 **1b. More nutrients**
 
