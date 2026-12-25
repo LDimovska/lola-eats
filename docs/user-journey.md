@@ -1,6 +1,6 @@
 # Lola Eats: User Journey
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-25_
 
 ## Users
 
@@ -27,11 +27,12 @@ _Last updated: 2026-12-22_
 3. Sees the nutrition update live: calories, protein/fat/carbohydrate percentages, Ca:P, fibre, vitamins and minerals.
 4. Sees the guidelines on the same screen, marked off as the recipe meets them, in gentle language.
 5. Says whether the cooking water is served or poured away; Ca:P adjusts.
-6. Sees what the recipe costs, once prices are entered.
-7. Sees **suggestions** for what's missing ("add 30 g pumpkin seeds for zinc") and can apply one with a tap. _(Phase 5)_
-8. Names and saves the recipe (from Phase 3, to that dog).
+6. Sees how much to feed per day, as a guideline only.
+7. Sees what the recipe costs, once prices are entered.
+8. Sees **suggestions** for what's missing ("add 30 g pumpkin seeds for zinc") and can apply one with a tap. _(Phase 5)_
+9. Names and saves the recipe (from Phase 3, to that dog).
 
-**Today:** adding ingredients, live calories, macros and Ca:P, guideline notes and saving exist. No fibre, vitamins, checklist, cooking-water choice, cost or suggestions.
+**Today:** adding ingredients, live calories, macros and Ca:P, guideline notes and saving exist. No fibre, vitamins, checklist, cooking-water choice, feeding amount, cost or suggestions.
 
 ## Journey 3: Come back and reuse
 

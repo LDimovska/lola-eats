@@ -1,6 +1,6 @@
 # Lola Eats: Master Plan
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-25_
 
 ## What we're building
 
@@ -41,7 +41,7 @@ Current nutrition knowledge covers mini poodles only (see `poodle-nutrition/` an
 
 ## First version (Phase 1)
 
-A nutrition calculator for mini poodles, useful on its own without an account. It calculates the recipe's nutrition, vitamins and minerals, protein/fat/carbohydrate percentages, Ca:P and cost, and marks off the guidelines live on the same screen. The guidelines are hard-coded from [nutrition-rules.md](nutrition-rules.md).
+A nutrition calculator for mini poodles, useful on its own without an account. It calculates the recipe's nutrition, vitamins and minerals, protein/fat/carbohydrate percentages, Ca:P, a daily feeding amount and cost, and marks off the guidelines live on the same screen. The guidelines are hard-coded from [nutrition-rules.md](nutrition-rules.md).
 
 ## Principles
 

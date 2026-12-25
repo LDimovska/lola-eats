@@ -1,6 +1,6 @@
 # Lola Eats: Nutrition Rules
 
-_Last updated: 2026-12-24. Rules set by the owner. The agent never changes a value here without asking._
+_Last updated: 2026-12-25. Rules set by the owner. The agent never changes a value here without asking._
 
 ## Reference standards
 
@@ -13,7 +13,7 @@ _Last updated: 2026-12-24. Rules set by the owner. The agent never changes a val
 
 | What | Basis |
 |---|---|
-| Ingredient weights typed into the calculator | Grams **before cooking** |
+| Ingredient weights typed into the calculator | Grams **before cooking** with the raw ingredient. If the food was weighed after cooking, the cooked ingredient |
 | Recipe totals (g, mg, kcal) | The whole recipe, water included |
 | Ca:P | A ratio of two weights, so it is the same with or without water |
 | Protein, fat, carbohydrate, fibre, **calcium and phosphorus** checks | **% of dry matter** (the food with its water removed) |
@@ -89,6 +89,64 @@ The "until about 6 months" limit applies to breeds **over** 15 kg as adults: the
 
 - Puppies need higher levels of iron, zinc, copper, sodium, B-complex and vitamin E (at least 50 IU/kg dry matter) for immune and cognitive development.
 - The vitamin E figure matches FEDIAF's growth minimum (5 IU per 100 g dry matter, p. 15).
+
+## Minerals: absorption and limits
+
+- **Too much calcium reduces absorption of zinc, copper and iron.** Reaching their minimums isn't enough when calcium is very high. Sources: FEDIAF p. 25, [3], [5].
+- **Grains and legumes reduce mineral absorption too**, because they contain phytate. Treat a recipe that only just meets a mineral minimum with caution. Sources: FEDIAF pp. 21 and 25, [3], [5].
+- **Minimums are not exact.** Many come from older studies on laboratory dogs, and some minerals have no known safe upper limit. The app must never show "no limit known" as "safe". Source: [3].
+
+## Vitamin E and fish oil
+
+- More fish oil means more vitamin E is needed. FEDIAF gives no exact amount. Source: FEDIAF p. 27.
+
+## Daily energy
+
+- All formulas use body weight in kg to the power 0.75 (kg^0.75). They are starting points: adjust to the dog's weight and body condition.
+- **Puppies, 8 weeks to 1 year** (FEDIAF p. 56): kcal per day = (254.1 − 135 × current weight ÷ expected adult weight) × current weight^0.75. A 3 kg puppy that will weigh 6 kg needs about 425 kcal.
+- **Adults** (FEDIAF p. 54), kcal per kg^0.75:
+
+| Age | Average | Range |
+|---|---|---|
+| 1–2 years | 130 | 125–140 |
+| 3–7 years | 110 | 95–130 |
+| Over 7 years | 95 | 80–120 |
+
+- **Never feed puppies unlimited food.** Source: FEDIAF p. 55.
+
+## Foods to block or warn about
+
+Source: FEDIAF pp. 67–70. Weights are per kg of the dog's body weight.
+
+| Food | Reported harm |
+|---|---|
+| Grapes and raisins | Kidney failure. Lowest reported: 2.8 g raisins or 19.6 g grapes per kg. Severity doesn't seem to depend on the amount |
+| Onion, raw or cooked | Damages red blood cells. From 5–10 g per kg |
+| Garlic | Damages red blood cells. About 5 g per kg daily for 7 days |
+| Chocolate and cocoa | Theobromine poisoning. Dark and baking chocolate are the most dangerous |
+
+The lowest reported amounts are not safe limits. The app treats any amount as a warning.
+
+## Fish
+
+- Limit how often fish is the main ingredient. In commercial foods, more fish meant more arsenic, and mercury rose with it. The study gives no safe amount for home cooking. Source: [5].
+
+## Cooking method
+
+- Prefer gentle cooking, such as steaming or boiling. Chicken steamed at about 93 °C had the most digestible protein, slightly ahead of raw. A beef study cited there scored boiled meat above roasted or grilled. Source: [8], a small study on roosters, paid for by a pet food company.
+
+## What the app may claim
+
+- Never claim that a recipe treats, prevents or cures a disease. EU law forbids it on pet food labels, and the app follows the same rule. Source: [6], Article 13.
+
+## Sources
+
+Numbers follow the owner's list of papers. FEDIAF is linked at the top.
+
+- [3] [The art of establishing mineral tolerances of dogs and cats](https://pmc.ncbi.nlm.nih.gov/articles/PMC11161897/), Fahey and others, 2024. Most authors work for pet food companies.
+- [5] [Mineral analysis of complete dog and cat foods in the UK](https://pmc.ncbi.nlm.nih.gov/articles/PMC5719410/), Davies and others, 2017.
+- [6] [Regulation (EC) No 767/2009](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32009R0767).
+- [8] [Chicken-based ingredients differing by processing method](https://pmc.ncbi.nlm.nih.gov/articles/PMC6396239/), 2018.
 
 ## Open points (need research first)
 

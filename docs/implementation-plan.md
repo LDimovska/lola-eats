@@ -1,6 +1,6 @@
 # Lola Eats: Implementation Plan
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-25_
 
 The order we build in. Each phase ends with a working app on `dev`, reviewed by the owner, then merged to `master`. Detailed tasks are in [tasks.md](tasks.md).
 
@@ -44,7 +44,12 @@ Goal: a complete, useful calculator on its own. The owner builds a recipe and se
 - An ingredient with missing data shows as "no data", never as zero.
 - Disclaimer always visible.
 
-**1d. Cost per recipe**
+**1d. Feeding calculator**
+
+- Daily feeding amount in grams, from FEDIAF's energy figures and the recipe's calories.
+- States that it's a guideline only and that needs vary by activity, metabolism, age and body condition.
+
+**1e. Cost per recipe**
 
 - The owner enters a price per ingredient; the app shows the cost of the recipe.
 - Prices are kept in the browser until Phase 2.

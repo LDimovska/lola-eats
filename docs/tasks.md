@@ -46,7 +46,19 @@ _Last updated: 2026-12-25. Phases follow [implementation-plan.md](implementation
 - [ ] Fibre: gentle note below 2%, too high above 14%.
 - [ ] Keep the disclaimer visible on the same screen.
 
-**1d. Cost per recipe**
+- [ ] Warn about grapes, raisins, onion, garlic and chocolate, and show the other rules added on 2026-12-25 where they apply.
+
+**1d. Feeding calculator**
+
+- [ ] **Puppy energy formula.** Use FEDIAF's formula, with a field for expected adult weight. _Done on local `dev` 2026-12-25, waiting for the owner to review._
+- [ ] Calculate the daily feeding amount in grams from the dog's daily calories (FEDIAF, see [nutrition-rules.md](nutrition-rules.md)) and the recipe's calories.
+- [ ] Decide how to combine FEDIAF's figures by age with its figures by activity for adults.
+- [ ] Handle cooked weight: calories per gram change when food loses or absorbs water, so ask for the weight of the cooked batch.
+- [ ] Split the daily amount by meals per day.
+- [ ] State clearly beside the result: "It's a guideline only. Needs vary by activity, metabolism, age, and body condition. If you feel your pet needs more food, adjust accordingly."
+- [ ] Tests for every formula.
+
+**1e. Cost per recipe**
 
 - [ ] Price per ingredient, entered by the owner and kept in the browser for now.
 - [ ] Show the recipe's cost, and say so when a price is missing.
