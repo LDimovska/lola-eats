@@ -15,6 +15,7 @@ Weights are entered **before cooking**, but chicken breast "(raw)", beef neck an
 | Beef muscle and neck | Lean, trimmed meat |
 | Salmon | Both farmed and wild |
 | Boiled egg, green pepper | Corrected (mainly phosphorus) |
+| Yogurt | Added beside kefir |
 | Bone meal | Not used, so removed |
 
 ## How raw and cooked work
@@ -72,6 +73,7 @@ Per 100 g. Source numbers link to [USDA FoodData Central](https://fdc.nal.usda.g
 | Egg (whole, raw) | 143 | 13 | 10 | 1 | 56 | 198 | [171287](https://fdc.nal.usda.gov/food-details/171287/nutrients) ≈ |
 | Egg (whole, boiled) | 155 | 12.6 | 10.6 | 1.1 | 50 | 172 | [173424](https://fdc.nal.usda.gov/food-details/173424/nutrients) |
 | Kefir | 41 | 3.3 | 1 | 4.5 | 130 | 100 | [170904](https://fdc.nal.usda.gov/food-details/170904/nutrients) ≈ |
+| Yogurt (plain, whole milk) | 61 | 3.5 | 3.3 | 4.7 | 121 | 95 | [171284](https://fdc.nal.usda.gov/food-details/171284/nutrients) |
 | Pumpkin seeds (ground, raw) | 559 | 30 | 49 | 10.7 | 46 | 1230 | [170556](https://fdc.nal.usda.gov/food-details/170556/nutrients) ≈ |
 | Pumpkin seeds (ground, roasted) | 574 | 29.8 | 49.1 | 14.7 | 52 | 1174 | [170557](https://fdc.nal.usda.gov/food-details/170557/nutrients) |
 | Fish oil | 900 | 0 | 100 | 0 | 0 | 0 | [172343](https://fdc.nal.usda.gov/food-details/172343/nutrients) ≈ |
@@ -79,7 +81,7 @@ Per 100 g. Source numbers link to [USDA FoodData Central](https://fdc.nal.usda.g
 
 ## Limits
 
-- USDA describes American foods. European products can differ, so a packet label or a national food table is better where we have one. For kefir, use the label.
+- USDA describes American foods. European products can differ, so a packet label or a national food table is better where we have one. For kefir and yogurt, use the label.
 - **Beef neck:** USDA has no neck. The values are lean chuck arm, trimmed.
 - **Beef muscle:** the values are minced beef with 5% fat.
 - **No cooked version:** USDA has none for ginger, blackberries or raspberries.

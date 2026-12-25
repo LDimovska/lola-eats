@@ -109,6 +109,7 @@ describe('ingredient list', () => {
     ['salmon_wild', 142, 19.8, 6.3, 0, 12, 200],
     ['white_rice_dry', 365, 7.1, 0.7, 80, 28, 115],
     ['red_pepper_raw', 26, 1, 0.3, 6, 7, 26],
+    ['yogurt', 61, 3.5, 3.3, 4.7, 121, 95],
     ['egg_boiled', 155, 12.6, 10.6, 1.1, 50, 172],
   ])('has the values in the ingredient review for %s', (id, ...values) => {
     const i = INGREDIENTS_BY_ID[id]

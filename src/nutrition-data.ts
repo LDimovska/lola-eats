@@ -606,6 +606,18 @@ export const INGREDIENTS: Ingredient[] = [
       'USDA FoodData Central 170904: Kefir, lowfat, plain, LIFEWAY (small differences)',
   },
   {
+    id: 'yogurt',
+    name: 'Yogurt (plain, whole milk)',
+    category: 'other',
+    caloriesPer100g: 61,
+    proteinPer100g: 3.5,
+    fatPer100g: 3.3,
+    carbPer100g: 4.7,
+    calciumMgPer100g: 121,
+    phosphorusMgPer100g: 95,
+    source: 'USDA FoodData Central 171284: Yogurt, plain, whole milk',
+  },
+  {
     id: 'pumpkin_seeds_ground',
     name: 'Pumpkin seeds (ground, raw)',
     category: 'supplement',
