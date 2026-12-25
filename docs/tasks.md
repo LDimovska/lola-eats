@@ -1,6 +1,6 @@
 # Lola Eats: Tasks
 
-_Last updated: 2026-12-24. Phases follow [implementation-plan.md](implementation-plan.md). Tick a box only when the owner has approved the change._
+_Last updated: 2026-12-25. Phases follow [implementation-plan.md](implementation-plan.md). Tick a box only when the owner has approved the change._
 
 ## Phase 0: Foundations
 
@@ -26,10 +26,11 @@ _Last updated: 2026-12-24. Phases follow [implementation-plan.md](implementation
 - [x] **Adult Ca:P target and warning.** _Approved and pushed 2026-12-24._ Aims for 1.1:1; gentle note above 1.2:1, warning above 2:1.
 - [x] **Disclaimer wording.** _Approved and live 2026-12-24._ Says the numbers come from research and AI, in the guidelines and the page footer.
 - [ ] **Ingredient data review (owner approves each change).**
-  - [ ] List entries that look wrong, with a proposed value and source. _Ready 2026-12-24 in [ingredient-review.md](ingredient-review.md), waiting for the owner._
-  - [ ] Owner decides the correct values and their source.
-  - [ ] Add a source field for each ingredient.
-- [ ] **Raw or cooked.** Weights are entered before cooking, but white rice, sweet potato, peas, pumpkin and boiled egg hold cooked values. Switch them to raw values, or label the weight field clearly. Chicken breast, beef neck and salmon also hold cooked values (see [ingredient-review.md](ingredient-review.md)).
+  - [x] List entries that look wrong, with a proposed value and source. _In [ingredient-review.md](ingredient-review.md)._
+  - [x] Owner decides the correct values and their source. _Decided 2026-12-25._
+  - [ ] Put the values in the app. _Done on local `dev` 2026-12-25, waiting for the owner to review._
+  - [ ] Add a source field for each ingredient. _Done on local `dev` 2026-12-25, waiting for the owner to review._
+- [ ] **Raw or cooked.** Both versions of each meat, organ, fish and vegetable, with a hint on which to choose. _Done on local `dev` 2026-12-25, waiting for the owner to review._
 
 **1b. More nutrients**
 

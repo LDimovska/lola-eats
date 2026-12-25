@@ -267,6 +267,10 @@ function RecipeForm({
         Choose ingredients and enter the grams for a single meal. Values are approximate and based
         on common food composition tables.
       </p>
+      <p className="panel-description">
+        Weigh food before cooking if you can and choose the raw version. Choose the cooked version
+        only if you weighed the food after cooking.
+      </p>
       {cookMode && (
         <p className="cook-mode-note">
           Cook mode is on: edit only meat/organ amounts. Other ingredients auto-scale to keep the

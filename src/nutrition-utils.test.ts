@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Ingredient, RecipeLine } from './nutrition-data'
-import { EGGSHELL_POWDER_ID, INGREDIENTS, INGREDIENTS_BY_ID } from './nutrition-data'
+import { EGGSHELL_POWDER_ID, INGREDIENTS, INGREDIENTS_BY_ID, MEAT_CATEGORIES } from './nutrition-data'
 import type { ActivityLevel, DogProfile, NutritionTotals } from './nutrition-utils'
 import {
   DISCLAIMER,
@@ -84,6 +84,59 @@ describe('ingredient list', () => {
       }
     }
   })
+
+  it('has a source for every ingredient', () => {
+    for (const ingredient of INGREDIENTS) {
+      expect(ingredient.source.trim(), ingredient.name).not.toBe('')
+    }
+  })
+
+  // Fibre makes the simple calculation too high for plants, so only meat and organs are checked.
+  // This would have caught the old beef muscle entry: 250 kcal listed, 158 calculated.
+  it('lists calories that fit the protein, fat and carbohydrate in meat and organs', () => {
+    for (const i of INGREDIENTS.filter((i) => MEAT_CATEGORIES.includes(i.category))) {
+      const calculated = i.proteinPer100g * 4 + i.fatPer100g * 9 + i.carbPer100g * 4
+      expect(Math.abs(i.caloriesPer100g / calculated - 1), i.name).toBeLessThan(0.1)
+    }
+  })
+
+  // Per 100 g: kcal, protein, fat, carbohydrate, calcium mg, phosphorus mg (docs/ingredient-review.md).
+  it.each([
+    ['chicken_breast', 120, 22.5, 2.6, 0, 5, 213],
+    ['chicken_breast_cooked', 165, 31, 3.6, 0, 15, 228],
+    ['beef_neck', 132, 22.1, 4.2, 0, 16, 203],
+    ['salmon', 208, 20.4, 13.4, 0, 9, 240],
+    ['salmon_wild', 142, 19.8, 6.3, 0, 12, 200],
+    ['white_rice_dry', 365, 7.1, 0.7, 80, 28, 115],
+    ['red_pepper_raw', 26, 1, 0.3, 6, 7, 26],
+    ['egg_boiled', 155, 12.6, 10.6, 1.1, 50, 172],
+  ])('has the values in the ingredient review for %s', (id, ...values) => {
+    const i = INGREDIENTS_BY_ID[id]
+    expect([
+      i.caloriesPer100g,
+      i.proteinPer100g,
+      i.fatPer100g,
+      i.carbPer100g,
+      i.calciumMgPer100g,
+      i.phosphorusMgPer100g,
+    ]).toEqual(values)
+  })
+
+  it.each([
+    'chicken_thigh',
+    'chicken_breast',
+    'chicken_heart',
+    'chicken_liver',
+    'beef_muscle',
+    'beef_neck',
+    'beef_heart',
+    'salmon',
+    'salmon_wild',
+  ])('has more protein per gram in cooked than raw %s, because cooking removes water', (id) => {
+    expect(INGREDIENTS_BY_ID[`${id}_cooked`].proteinPer100g).toBeGreaterThan(
+      INGREDIENTS_BY_ID[id].proteinPer100g,
+    )
+  })
 })
 
 describe('computeNutrition', () => {
@@ -98,6 +151,7 @@ describe('computeNutrition', () => {
     carbPer100g: 0,
     calciumMgPer100g: 0,
     phosphorusMgPer100g: 0,
+    source: 'made up for this test',
     ...values,
   })
   const ingredients = [
@@ -184,8 +238,8 @@ describe('getEffectiveRecipeLines (automatic eggshell)', () => {
   })
 
   it('adds none when the recipe already has enough calcium', () => {
-    const lines = [line('chicken_thigh', 100), line('ground_bone_meal', 100), autoEggshell]
-    expect(eggshellGrams(lines, ADULT_MONTHS)).toBe(0)
+    // Kefir has more calcium than phosphorus, well above the 1.1:1 adult target.
+    expect(eggshellGrams([line('kefir', 100), autoEggshell], ADULT_MONTHS)).toBe(0)
   })
 
   it('counts phosphorus from plants too', () => {
