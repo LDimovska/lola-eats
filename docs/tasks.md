@@ -25,12 +25,12 @@ _Last updated: 2026-12-25. Phases follow [implementation-plan.md](implementation
 - [x] **Puppy Ca:P target and warning.** _Approved and pushed 2026-12-24._ Aims for 1.4:1; warns above 1.6:1 through month 3 and above 1.8:1 from month 4.
 - [x] **Adult Ca:P target and warning.** _Approved and pushed 2026-12-24._ Aims for 1.1:1; gentle note above 1.2:1, warning above 2:1.
 - [x] **Disclaimer wording.** _Approved and live 2026-12-24._ Says the numbers come from research and AI, in the guidelines and the page footer.
-- [ ] **Ingredient data review (owner approves each change).**
+- [x] **Ingredient data review (owner approves each change).**
   - [x] List entries that look wrong, with a proposed value and source. _In [ingredient-review.md](ingredient-review.md)._
   - [x] Owner decides the correct values and their source. _Decided 2026-12-25._
-  - [ ] Put the values in the app. _Done on local `dev` 2026-12-25, waiting for the owner to review._
-  - [ ] Add a source field for each ingredient. _Done on local `dev` 2026-12-25, waiting for the owner to review._
-- [ ] **Raw or cooked.** Both versions of each meat, organ, fish and vegetable, with a hint on which to choose. _Done on local `dev` 2026-12-25, waiting for the owner to review._
+  - [x] Put the values in the app. _Approved and pushed 2026-12-25._
+  - [x] Add a source field for each ingredient. _Approved and pushed 2026-12-25._
+- [x] **Raw or cooked.** Both versions of each meat, organ, fish and vegetable, with a hint on which to choose. _Approved and pushed 2026-12-25._
 
 **1b. More nutrients**
 
@@ -50,7 +50,7 @@ _Last updated: 2026-12-25. Phases follow [implementation-plan.md](implementation
 
 **1d. Feeding calculator**
 
-- [ ] **Puppy energy formula.** Use FEDIAF's formula, with a field for expected adult weight. _Done on local `dev` 2026-12-25, waiting for the owner to review._
+- [x] **Puppy energy formula.** Use FEDIAF's formula, with a field for expected adult weight. _Approved and pushed 2026-12-25._
 - [ ] Calculate the daily feeding amount in grams from the dog's daily calories (FEDIAF, see [nutrition-rules.md](nutrition-rules.md)) and the recipe's calories.
 - [ ] Decide how to combine FEDIAF's figures by age with its figures by activity for adults.
 - [ ] Handle cooked weight: calories per gram change when food loses or absorbs water, so ask for the weight of the cooked batch.

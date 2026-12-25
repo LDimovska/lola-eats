@@ -96,9 +96,13 @@ The "until about 6 months" limit applies to breeds **over** 15 kg as adults: the
 - **Grains and legumes reduce mineral absorption too**, because they contain phytate. Treat a recipe that only just meets a mineral minimum with caution. Sources: FEDIAF pp. 21 and 25, [3], [5].
 - **Minimums are not exact.** Many come from older studies on laboratory dogs, and some minerals have no known safe upper limit. The app must never show "no limit known" as "safe". Source: [3].
 
+- **Puppies can't block excess calcium.** They absorb a smaller share when food has more, but still a lot: growing Miniature Poodles absorbed 70–96% from low-calcium food (0.05–0.33%) and 28–53% from food with 1.1–3.3%. This supports keeping the upper calcium limits for puppies. Source: [2], citing Nap and others, 1993.
+- **Adult dogs absorb only a small part of some minerals.** From one high-calcium dry food: about 10% of the calcium, 9% of the iron, 12% of the zinc and 23% of the copper. The study used 15 older beagles, so the app doesn't use these numbers in calculations. Source: [2].
+
 ## Vitamin E and fish oil
 
 - More fish oil means more vitamin E is needed. FEDIAF gives no exact amount. Source: FEDIAF p. 27.
+- Vitamin E should rise with polyunsaturated fat, at a ratio of at least 0.6:1. The paper doesn't state the units, so **the app must not use this number until another source confirms it**. Source: [4].
 
 ## Daily energy
 
@@ -135,6 +139,11 @@ The lowest reported amounts are not safe limits. The app treats any amount as a 
 
 - Prefer gentle cooking, such as steaming or boiling. Chicken steamed at about 93 °C had the most digestible protein, slightly ahead of raw. A beef study cited there scored boiled meat above roasted or grilled. Source: [8], a small study on roosters, paid for by a pet food company.
 
+## Supplements
+
+- Don't rely on supplement claims. Evidence for herbal extracts was insufficient, and only 2 of 13 probiotic products had accurate labels. Source: [4], a 2005 review.
+- That review lists garlic among herbs said to have benefits, without good evidence. The garlic warning above stays.
+
 ## What the app may claim
 
 - Never claim that a recipe treats, prevents or cures a disease. EU law forbids it on pet food labels, and the app follows the same rule. Source: [6], Article 13.
@@ -143,7 +152,9 @@ The lowest reported amounts are not safe limits. The app treats any amount as a 
 
 Numbers follow the owner's list of papers. FEDIAF is linked at the top.
 
+- [2] [Mineral and trace element absorption from dry dog food by dogs](https://doi.org/10.1093/jn/132.6.1670S), Kastenmayer and others, 2002. By Nestlé, a pet food maker.
 - [3] [The art of establishing mineral tolerances of dogs and cats](https://pmc.ncbi.nlm.nih.gov/articles/PMC11161897/), Fahey and others, 2024. Most authors work for pet food companies.
+- [4] [Nutrition and health of dogs and cats: evolution of petfood](https://doi.org/10.1007/s11259-005-0010-8), Bontempo, 2005.
 - [5] [Mineral analysis of complete dog and cat foods in the UK](https://pmc.ncbi.nlm.nih.gov/articles/PMC5719410/), Davies and others, 2017.
 - [6] [Regulation (EC) No 767/2009](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32009R0767).
 - [8] [Chicken-based ingredients differing by processing method](https://pmc.ncbi.nlm.nih.gov/articles/PMC6396239/), 2018.
@@ -152,3 +163,4 @@ Numbers follow the owner's list of papers. FEDIAF is linked at the top.
 
 1. **Cooking water.** Which loss should the app use when the water is poured away, within the 40–65% range?
 2. **Source of the owner's figures.** They come from the "Cooking recipes" spreadsheet, whose References tab lists an AAFCO document. NRC 2006 and AAFCO have not been checked directly yet.
+3. **Vitamin E to polyunsaturated fat.** Confirm the 0.6:1 ratio and its units.
