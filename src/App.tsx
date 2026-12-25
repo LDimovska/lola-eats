@@ -19,6 +19,7 @@ import {
   estimateDailyEnergyRequirement,
   evaluateGuidelines,
   getEffectiveRecipeLines,
+  isPuppy,
 } from './nutrition-utils'
 import './App.css'
 
@@ -29,6 +30,7 @@ const DEFAULT_DOG_PROFILE: DogProfile = {
   sex: 'female',
   neuterStatus: 'neutered',
   activityLevel: 'normal',
+  expectedAdultWeightKg: 6,
 }
 
 const SAVED_RECIPES_KEY = 'lola-eats-saved-recipes'
@@ -105,14 +107,14 @@ interface DogProfileFormProps {
   onChange: (profile: DogProfile) => void
 }
 
-function DogProfileForm({ profile, onChange }: DogProfileFormProps) {
+export function DogProfileForm({ profile, onChange }: DogProfileFormProps) {
   const update = (patch: Partial<DogProfile>) => onChange({ ...profile, ...patch })
 
   return (
     <div className="panel">
       <h2 className="panel-title">Dog profile</h2>
       <p className="panel-description">
-        Used to scale daily energy recommendations (WSAVA-style). Suited for Mini Poodle and
+        Used to estimate daily energy needs (WSAVA ranges for adults, FEDIAF for puppies). Suited for Mini Poodle and
         similar small breeds.
       </p>
 
@@ -138,9 +140,9 @@ function DogProfileForm({ profile, onChange }: DogProfileFormProps) {
           <input
             id="profile-weight"
             type="number"
-            min={1}
+            min={0.5}
             max={60}
-            step={0.5}
+            step={0.1}
             className="recipe-input"
             value={profile.weightKg > 0 ? profile.weightKg : ''}
             onChange={(e) => {
@@ -172,6 +174,31 @@ function DogProfileForm({ profile, onChange }: DogProfileFormProps) {
             e.g. 6 months, 12 = 1 year, 36 = 3 years
           </span>
         </div>
+
+        {isPuppy(profile.ageMonths) && (
+          <div className="profile-field">
+            <label htmlFor="profile-adult-weight" className="profile-label">
+              Expected adult weight (kg)
+            </label>
+            <input
+              id="profile-adult-weight"
+              type="number"
+              min={0.5}
+              max={60}
+              step={0.1}
+              className="recipe-input"
+              value={profile.expectedAdultWeightKg || ''}
+              onChange={(e) => {
+                const v = Number(e.target.value)
+                update({ expectedAdultWeightKg: Number.isNaN(v) ? 0 : v })
+              }}
+            />
+            <span className="profile-hint">
+              Needed to estimate a puppy's energy, from 2 months old. The parents' weight is a good
+              guide.
+            </span>
+          </div>
+        )}
 
         <div className="profile-field">
           <label htmlFor="profile-sex" className="profile-label">

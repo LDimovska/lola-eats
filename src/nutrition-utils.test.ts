@@ -296,6 +296,39 @@ describe('estimateDailyEnergyRequirement', () => {
     expect(estimateDailyEnergyRequirement(dog(90))).toEqual(estimateDailyEnergyRequirement(dog(60)))
   })
 
+  // FEDIAF (September 2025), Table VII-8b. 16^0.75 is 8, 1^0.75 is 1.
+  const puppy = (weightKg: number, expectedAdultWeightKg?: number, ageMonths = 6): DogProfile => ({
+    ...dog(weightKg),
+    ageMonths,
+    expectedAdultWeightKg,
+  })
+
+  it.each([
+    ['half grown', 16, 32, 186.6 * 8],
+    ['a quarter grown', 1, 4, 220.35],
+    ['fully grown', 16, 16, 119.1 * 8],
+    ['above the expected adult weight', 16, 10, 119.1 * 8],
+  ])("uses FEDIAF's formula for a puppy that is %s", (_name, weight, adultWeight, kcal) => {
+    expect(estimateDailyEnergyRequirement(puppy(weight, adultWeight)).estKcalPerDay).toBeCloseTo(kcal)
+  })
+
+  it('gives about 425 kcal for a 3 kg puppy that will weigh 6 kg, as in the nutrition rules', () => {
+    expect(Math.round(estimateDailyEnergyRequirement(puppy(3, 6)).estKcalPerDay ?? 0)).toBe(425)
+  })
+
+  it('uses the puppy formula from 2 to 11 months only', () => {
+    expect(estimateDailyEnergyRequirement(puppy(3, 6, 1)).estKcalPerDay).toBeNull()
+    expect(estimateDailyEnergyRequirement(puppy(3, 6, 2)).estKcalPerDay).toBeCloseTo(425.36, 1)
+    expect(estimateDailyEnergyRequirement(puppy(3, 6, 11)).estKcalPerDay).toBeCloseTo(425.36, 1)
+    expect(estimateDailyEnergyRequirement(puppy(3, 6, 12))).toEqual(
+      estimateDailyEnergyRequirement(dog(3)),
+    )
+  })
+
+  it.each([undefined, 0, NaN])('gives no puppy estimate when adult weight is %s', (adultWeight) => {
+    expect(estimateDailyEnergyRequirement(puppy(3, adultWeight)).estKcalPerDay).toBeNull()
+  })
+
   it('gives no estimate when the weight is not a number', () => {
     expect(estimateDailyEnergyRequirement(dog(NaN)).estKcalPerDay).toBeNull()
   })
@@ -367,6 +400,18 @@ describe('evaluateGuidelines', () => {
     })
     const energy = results.find((r) => r.title === 'Energy compared with estimated daily needs')
     expect(energy?.message).toContain('50%')
+  })
+
+  it.each([
+    [PUPPY_MONTHS, "poodle puppy of about 6.0 kg. This estimate is based on FEDIAF's formula"],
+    [ADULT_MONTHS, 'poodle of about 6.0 kg with a normal activity level. This estimate is based on WSAVA'],
+  ])('says which energy estimate it used at %i months', (ageMonths, text) => {
+    const results = evaluateGuidelines(totalsWith({}), {
+      profile: { ...ADULT_DOG, ageMonths },
+      energy: { estKcalPerDay: 900, rangeLowKcalPerDay: null, rangeHighKcalPerDay: null },
+    })
+    const energy = results.find((r) => r.title === 'Energy compared with estimated daily needs')
+    expect(energy?.message).toContain(text)
   })
 
   it.each([YOUNG_PUPPY_MONTHS, PUPPY_MONTHS, ADULT_MONTHS])(

@@ -33,7 +33,8 @@ export interface GuidelineResult {
 /**
  * Simple profile for your dog, used to scale energy recommendations.
  *
- * Energy calculations follow WSAVA-style maintenance energy ranges:
+ * Energy calculations for adults follow WSAVA-style maintenance energy ranges
+ * (puppies use FEDIAF's formula, see estimateDailyEnergyRequirement):
  * - Inactive adult: ~95 kcal × BWkg^0.75
  * - Active adult: ~130 kcal × BWkg^0.75
  * See: "Calorie Ranges for an Average Healthy Adult Dog in Ideal Body Condition"
@@ -49,6 +50,8 @@ export interface DogProfile {
   sex: 'male' | 'female'
   neuterStatus: 'intact' | 'neutered'
   activityLevel: ActivityLevel
+  /** Used for puppies only: energy needs depend on how much growing is left. */
+  expectedAdultWeightKg?: number
 }
 
 export interface EnergyRecommendation {
@@ -174,10 +177,15 @@ const ADULT_CA_P: CalciumPhosphorusRule = {
 const YOUNG_PUPPY_MAX_MONTHS = 3
 const MINI_PUPPY_ADULT_CUTOFF_MONTHS = 12
 
+/** An age of 0 means it is missing, so the dog is treated as an adult. */
+export function isPuppy(ageMonths: number | undefined): boolean {
+  return ageMonths != null && ageMonths > 0 && ageMonths < MINI_PUPPY_ADULT_CUTOFF_MONTHS
+}
+
 function getCalciumPhosphorusRule(ageMonths: number | undefined): CalciumPhosphorusRule {
   if (ageMonths == null || !Number.isFinite(ageMonths) || ageMonths <= 0) return ADULT_CA_P
   if (ageMonths <= YOUNG_PUPPY_MAX_MONTHS) return YOUNG_PUPPY_CA_P
-  return ageMonths < MINI_PUPPY_ADULT_CUTOFF_MONTHS ? PUPPY_CA_P : ADULT_CA_P
+  return isPuppy(ageMonths) ? PUPPY_CA_P : ADULT_CA_P
 }
 
 /**
@@ -231,10 +239,38 @@ function clampWeightKg(weightKg: number): number {
   return weightKg
 }
 
+const NO_ENERGY_ESTIMATE: EnergyRecommendation = {
+  estKcalPerDay: null,
+  rangeLowKcalPerDay: null,
+  rangeHighKcalPerDay: null,
+}
+
+/** FEDIAF's puppy formula is valid from 8 weeks; age is stored in whole months. */
+const PUPPY_ENERGY_MIN_MONTHS = 2
+
 /**
- * Estimate daily energy requirements (kcal/day) based on WSAVA-style MER.
+ * FEDIAF (September 2025, Table VII-8b), 8 weeks to 1 year:
+ * (254.1 - 135 x current weight / expected adult weight) x current weight^0.75.
+ * It gives an average only, so there is no range.
+ */
+function estimatePuppyEnergy(profile: DogProfile): EnergyRecommendation {
+  const { ageMonths, weightKg, expectedAdultWeightKg: adultKg } = profile
+  if (ageMonths < PUPPY_ENERGY_MIN_MONTHS) return NO_ENERGY_ESTIMATE
+  if (!Number.isFinite(weightKg) || weightKg <= 0) return NO_ENERGY_ESTIMATE
+  if (adultKg == null || !Number.isFinite(adultKg) || adultKg <= 0) return NO_ENERGY_ESTIMATE
+
+  // A puppy already at or above its expected adult weight counts as fully grown.
+  const grown = Math.min(weightKg / adultKg, 1)
+  return {
+    ...NO_ENERGY_ESTIMATE,
+    estKcalPerDay: (254.1 - 135 * grown) * Math.pow(weightKg, 0.75),
+  }
+}
+
+/**
+ * Estimate daily energy requirements (kcal/day).
  *
- * We use:
+ * Puppies: see estimatePuppyEnergy. Adults use WSAVA-style MER:
  * - Low end of range: 95 kcal × BWkg^0.75  (inactive adult)
  * - High end of range: 130 kcal × BWkg^0.75 (active adult)
  * - Central estimate depends on activity level:
@@ -245,15 +281,11 @@ function clampWeightKg(weightKg: number): number {
  * This is intentionally simple and meant for rough checking only.
  */
 export function estimateDailyEnergyRequirement(profile: DogProfile): EnergyRecommendation {
+  if (isPuppy(profile.ageMonths)) return estimatePuppyEnergy(profile)
+
   const weightKg = clampWeightKg(profile.weightKg)
 
-  if (!weightKg || weightKg <= 0) {
-    return {
-      estKcalPerDay: null,
-      rangeLowKcalPerDay: null,
-      rangeHighKcalPerDay: null,
-    }
-  }
+  if (!weightKg || weightKg <= 0) return NO_ENERGY_ESTIMATE
 
   const bw075 = Math.pow(weightKg, 0.75)
   const low = 95 * bw075
@@ -414,20 +446,24 @@ export function evaluateGuidelines(
 
     const weightPart =
       profile && Number.isFinite(profile.weightKg) && profile.weightKg > 0
-        ? ` for a dog of about ${profile.weightKg.toFixed(1)} kg`
+        ? ` of about ${profile.weightKg.toFixed(1)} kg`
         : ''
 
     const lowerBreed = profile?.breed.toLowerCase() ?? ''
     const breedQualifier = lowerBreed.includes('poodle') ? ' poodle' : ''
+
+    const basis = isPuppy(profile?.ageMonths)
+      ? `for a${breedQualifier} puppy${weightPart}. This estimate is based on FEDIAF's formula for growing puppies`
+      : `for a${breedQualifier || ' dog'}${weightPart} with a ${
+          profile?.activityLevel ?? 'normal'
+        } activity level. This estimate is based on WSAVA-style maintenance energy ranges`
 
     results.push({
       type: 'info',
       title: 'Energy compared with estimated daily needs',
       message: `If this meal were fed once per day, it would provide roughly ${pctOfDaily.toFixed(
         0,
-      )}% of the estimated daily calories for a${breedQualifier}${weightPart} with a ${
-        profile?.activityLevel ?? 'normal'
-      } activity level. This estimate is based on WSAVA-style maintenance energy ranges and is meant for rough checking only.`,
+      )}% of the estimated daily calories ${basis} and is meant for rough checking only.`,
     })
   }
 
